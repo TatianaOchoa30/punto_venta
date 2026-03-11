@@ -22,7 +22,7 @@ $view = $_GET['view'] ?? 'inicio';
 $reporte = $_GET['reporte'] ?? null;
 
 /* =====================================================
-    EXPORTAR EXCEL (Lógica unificada por Folio)
+   EXPORTAR EXCEL (Lógica unificada por Folio)
    ===================================================== */
 if ($view === 'reportes' && isset($_GET['export']) && $_GET['export'] === 'excel') {
     
@@ -113,6 +113,12 @@ switch ($view) {
         <button class="sidebar-close" id="sidebarClose" aria-label="Cerrar menú">
             <i class="fa-solid fa-xmark"></i>
         </button>
+
+        <div style="display: flex; justify-content: center; align-items: center; padding: 0 1rem 1.5rem 1rem; width: 100%; border-bottom: 1px solid rgba(100, 116, 139, 0.2); margin-bottom: 1rem;">
+            <h3 style="margin: 0; font-family: var(--body-font); font-size: clamp(1.4rem, 2.5vw, 1.8rem); font-weight: 900; font-style: italic; letter-spacing: -0.05em; text-transform: uppercase; color: var(--color-7);">
+                Nedimi<span style="color: #17c3a5;">POS</span>
+            </h3>
+        </div>
         <ul class="menu-list">
             <li class="menu-item"><a href="?view=inicio"><i class="fa-solid fa-house"></i><span>Inicio</span></a></li>
             <li class="menu-item"><a href="?view=ventas"><i class="fa-solid fa-cash-register"></i><span>Ventas</span></a></li>
@@ -193,14 +199,22 @@ switch ($view) {
 <?php endif; ?>
 
 <script>
-// Lógica de navegación y submenús (Original)
+// Lógica de navegación y submenús
 const menuToggle = document.getElementById('menuToggle');
+const sidebarClose = document.getElementById('sidebarClose'); // <- Agregado
 const sidebar = document.getElementById('sidebar');
 
+// Abrir el menú
 menuToggle.addEventListener('click', () => {
-    document.body.classList.toggle('menu-open');
+    document.body.classList.add('menu-open');
 });
 
+// Cerrar el menú con la X (Móviles) <- AGREGADO
+sidebarClose.addEventListener('click', () => {
+    document.body.classList.remove('menu-open');
+});
+
+// Desplegar submenús
 document.querySelectorAll('.submenu-toggle').forEach(item => {
     item.addEventListener('click', e => {
         e.preventDefault();

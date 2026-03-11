@@ -93,7 +93,7 @@ $listaBajoStock = $stmtL->get_result();
 ?>
 
 <div class="header-glass">
-    <h1>Bienvenidos al sistema, <?= htmlspecialchars($nombre_usuario) ?></h1>
+    <h1>Bienvenido al sistema, <?= htmlspecialchars($nombre_usuario) ?></h1>
     <p>Resumen de tu negocio al día de hoy.</p>
 </div>
 

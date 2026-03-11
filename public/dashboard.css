@@ -1,13 +1,11 @@
 /* ==============================================================
-   1. FUENTES Y VARIABLES (CRISTAL HOLOGR0†9FICO)
+   1. FUENTES Y VARIABLES (NUEVA TIPOGRAFÃA POPPINS)
 ============================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Tomorrow:wght@300;400;500;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,900&display=swap');
 
 :root {
     --sidebar-width: 260px;
-    --color-2: #17c3a5;    /* Actualizado a Turquesa Login */
+    --color-2: #17c3a5;    /* Turquesa Login */
     --color-3: #3381DF;    /* Azul Vibrante */
     --color-7: #050335;    /* Azul Marino */
     
@@ -16,7 +14,8 @@
     --text-dark: #1e293b;
     --text-muted: #64748b;
     
-    --body-font: "Outfit", sans-serif;
+    /* CAMBIO AQUI: Todo el sistema heredarÃ¡ Poppins */
+    --body-font: 'Poppins', sans-serif;
 }
 
 * {
@@ -24,10 +23,32 @@
     padding: 0;
     max-width: 100%;
     box-sizing: border-box;
+    font-family: var(--body-font); /* Fuerza Poppins en botones, inputs, etc. */
 }
 
 html, body {
     overflow-x: hidden;
+}
+
+/* ==============================================================
+   1.5 REGLAS EXACTAS DE ENCABEZADOS (H1, H2, H3)
+============================================================== */
+h1 {
+    font-weight: 700; /* Bold */
+    font-size: clamp(2.5rem, 5vw, 70px); /* 70 pts mÃ¡ximo */
+    line-height: 1.1;
+}
+
+h2 {
+    font-weight: 200; /* Muy delgada (ExtraLight) */
+    font-size: clamp(1.8rem, 3vw, 40px); /* 40 pts mÃ¡ximo */
+    line-height: 1.2;
+}
+
+h3 {
+    font-weight: 200; /* Muy delgada (ExtraLight) */
+    font-size: clamp(2rem, 3.5vw, 46px); /* 46 pts mÃ¡ximo */
+    line-height: 1.2;
 }
 
 /* FONDO GLOBAL ANIMADO */
@@ -48,7 +69,7 @@ body.dashboard {
 }
 
 /* ==============================================================
-   2. SIDEBAR FLOTANTE (MEN0‰3 LATERAL)
+   2. SIDEBAR FLOTANTE (MENï¿½0ï¿½3 LATERAL)
 ============================================================== */
 .sidebar {
     position: fixed;
@@ -78,7 +99,7 @@ body.dashboard {
 .sidebar::-webkit-scrollbar-thumb { background: rgba(5, 3, 53, 0.15); border-radius: 10px; }
 .sidebar::-webkit-scrollbar-thumb:hover { background: rgba(5, 3, 53, 0.3); }
 
-/* 0ˆ1tems del Men¨² */
+/* ï¿½0ï¿½1tems del Menï¿½ï¿½ */
 .menu-list {
     list-style: none;
     padding: 0 20px;
@@ -115,11 +136,11 @@ body.dashboard {
 .menu-item a.active {
     background: rgba(255, 255, 255, 0.95);
     color: var(--color-7); /* Azul Marino para el texto activo (contraste) */
-    border-left-color: #17c3a5; /* L¨ªnea indicadora Turquesa */
+    border-left-color: #17c3a5; /* Lï¿½ï¿½nea indicadora Turquesa */
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
-/* Bot¨®n de cerrar sesi¨®n */
+/* Botï¿½ï¿½n de cerrar sesiï¿½ï¿½n */
 .menu-item.logout a { color: #ef4444; }
 .menu-item.logout a i { color: #ef4444; }
 .menu-item.logout a:hover { 
@@ -129,7 +150,7 @@ body.dashboard {
     color: #ef4444; 
 }
 
-/* Submen¨²s estilo Cristal */
+/* Submenï¿½ï¿½s estilo Cristal */
 .has-submenu .submenu {
     max-height: 0; overflow: hidden; opacity: 0;
     list-style: none; margin: 0; padding: 0 10px;
@@ -201,7 +222,7 @@ body.dashboard {
 }
 .user-info i { font-size: 24px; color: white; line-height: 1; }
 
-/* Men¨² hamburguesa (m¨®vil) */
+/* Menï¿½ï¿½ hamburguesa (mï¿½ï¿½vil) */
 .menu-toggle {
     background: rgba(255,255,255,0.5); border: 1px solid white;
     color: var(--color-7); font-size: 24px; cursor: pointer;
@@ -209,7 +230,7 @@ body.dashboard {
 }
 
 /* ==============================================================
-   4. 0†9REA DE CONTENIDO (MAIN)
+   4. ï¿½0ï¿½9REA DE CONTENIDO (MAIN)
 ============================================================== */
 .main-content {
     padding: 120px 20px 40px calc(var(--sidebar-width) + 40px);
@@ -225,7 +246,7 @@ body.dashboard {
 .sidebar-close { display:none; }
 
 /* ==============================================================
-   5. RESPONSIVE (M0ˆ7VILES Y TABLETS)
+   5. RESPONSIVE (Mï¿½0ï¿½7VILES Y TABLETS)
 ============================================================== */
 @media (max-width: 1024px) {
     /* Topbar ocupa todo el ancho */
@@ -237,7 +258,7 @@ body.dashboard {
     .topbar-title { display: none; } 
     .menu-toggle { display: block; }
     
-    /* El men¨² lateral se oculta y cambia su forma */
+    /* El menï¿½ï¿½ lateral se oculta y cambia su forma */
     .sidebar {
         padding-top: 90px;
         transform: translateX(-120%);
@@ -247,7 +268,7 @@ body.dashboard {
         box-shadow: 10px 0 30px rgba(0,0,0,0.1);
     }
     
-    /* Bot¨®n X de cerrar men¨² m¨®vil */
+    /* Botï¿½ï¿½n X de cerrar menï¿½ï¿½ mï¿½ï¿½vil */
     .sidebar-close {
         display: none; position: absolute; top: 25px; right: 20px;
         background: #f1f5f9; color: var(--color-7); font-size: 22px;
@@ -255,7 +276,7 @@ body.dashboard {
         align-items: center; justify-content: center; cursor: pointer;
     }
     
-    /* El contenido central ignora el men¨² */
+    /* El contenido central ignora el menï¿½ï¿½ */
     .main-content {
         padding: 110px 15px 20px 15px !important;
         margin-left: 0;
@@ -267,7 +288,7 @@ body.dashboard {
 }
 
 /* ==============================================================
-   6. PROTECCI0ˆ7N 0†9REA DE REPORTES Y CARDS ORIGINALES
+   6. PROTECCIï¿½0ï¿½7N ï¿½0ï¿½9REA DE REPORTES Y CARDS ORIGINALES
 ============================================================== */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
 .card-original {
@@ -280,7 +301,7 @@ body.dashboard {
 .reporte-container { max-width: 1200px; margin: 0 auto; padding: 24px; }
 .reporte-container .page-title { display: none; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 2.1rem; color: #050335; margin-bottom: 28px; }
 
-/* ================= CORRECCI0ˆ7N DE ALINEACI0ˆ7N DE REPORTES (A LA IZQUIERDA) ================= */
+/* ================= CORRECCIï¿½0ï¿½7N DE ALINEACIï¿½0ï¿½7N DE REPORTES (A LA IZQUIERDA) ================= */
 .card.top-controls,
 .reporte-container .filters { 
     display: flex !important;
@@ -337,10 +358,10 @@ body.dashboard {
 }
 
 /* ==============================================================
-   7. MODO OSCURO (ID0‡7NTICO A LOGIN.CSS)
+   7. MODO OSCURO (IDï¿½0ï¿½7NTICO A LOGIN.CSS)
 ============================================================== */
 body.dark-theme {
-    /* Variables extra¨ªdas directamente de tu login.css */
+    /* Variables extraï¿½ï¿½das directamente de tu login.css */
     --bg-login: #0a0f1a;
     --card-login: rgba(255, 255, 255, 0.03);
     --border-login: rgba(255, 255, 255, 0.08);
@@ -370,7 +391,7 @@ body.dark-theme .topbar {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important; 
 }
 
-/* ================= MEN0‰3 LATERAL ================= */
+/* ================= MENï¿½0ï¿½3 LATERAL ================= */
 body.dark-theme .menu-item a:hover { 
     background: rgba(255, 255, 255, 0.05); 
     color: #ffffff; 
@@ -395,7 +416,7 @@ body.dark-theme .pagination span {
     color: var(--text-dark) !important; 
 }
 
-/* BARRA SUPERIOR Y T0ˆ1TULOS EN MODO OSCURO (COLOR TURQUESA) */
+/* BARRA SUPERIOR Y Tï¿½0ï¿½1TULOS EN MODO OSCURO (COLOR TURQUESA) */
 body.dark-theme .topbar-title,
 body.dark-theme .welcome,
 body.dark-theme .header-glass h1 {
@@ -414,7 +435,7 @@ body.dark-theme .reporte-container .filter-date input {
     border-radius: 12px;
 }
 
-/* ================= TABLAS (CRISTALINAS Y N0ˆ1TIDAS) ================= */
+/* ================= TABLAS (CRISTALINAS Y Nï¿½0ï¿½1TIDAS) ================= */
 body.dark-theme table th,
 body.dark-theme .table-container th,
 body.dark-theme th,
@@ -451,7 +472,7 @@ body.dark-theme .sale-total {
     font-weight: 800;
 }
 
-/* ================= BOTONES Y PAGINACI0ˆ7N ================= */
+/* ================= BOTONES Y PAGINACIï¿½0ï¿½7N ================= */
 body.dark-theme .btn,
 body.dark-theme .reporte-container .btn,
 body.dark-theme .btn-primary-glass,
@@ -485,7 +506,7 @@ body.dark-theme #resultados_busqueda { background: var(--bg-login) !important; b
 body.dark-theme #resultados_busqueda li { border-bottom: 1px solid var(--border-login) !important; color: #fff; }
 body.dark-theme #resultados_busqueda li:hover { background: rgba(255, 255, 255, 0.05) !important; }
 
-/* ================= BOT0ˆ7N FLOTANTE MODO OSCURO ================= */
+/* ================= BOTï¿½0ï¿½7N FLOTANTE MODO OSCURO ================= */
 body.dark-theme .theme-toggle { 
     background: var(--card-login) !important; 
     border: 1px solid var(--border-login) !important;
@@ -493,7 +514,7 @@ body.dark-theme .theme-toggle {
     box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important;
 }
 
-/* Bot¨®n de tema en el Dashboard */
+/* Botï¿½ï¿½n de tema en el Dashboard */
 .theme-toggle {
     width: 45px;
     height: 45px;
@@ -509,7 +530,7 @@ body.dark-theme .theme-toggle {
 }
 
 .theme-toggle i {
-    font-size: 1.4rem; /* Tama0Š9o id¨¦ntico al del login */
+    font-size: 1.4rem; /* Tamaï¿½0ï¿½9o idï¿½ï¿½ntico al del login */
 }
 
 /* Estado en Modo Oscuro */
@@ -517,4 +538,52 @@ body.dark-theme .theme-toggle {
     background: rgba(255, 255, 255, 0.05) !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
     color: #17c3a5 !important;
+}
+
+/* ==============================================================
+   8. CORRECCIÃ“N DE TABLAS PARA CELULARES EN MODO OSCURO
+============================================================== */
+
+/* Forzar el fondo oscuro en las tablas especÃ­ficas de los reportes */
+body.dark-theme .reporte-container .reporte-table,
+body.dark-theme .tabla-resumen,
+body.dark-theme .tabla-detalle {
+    background: var(--card-login) !important;
+    border: 1px solid var(--border-login) !important;
+}
+
+@media (max-width: 768px) {
+    /* Destruir cualquier fondo blanco residual en celdas y filas de mÃ³vil */
+    body.dark-theme .table-container,
+    body.dark-theme .reporte-container .reporte-table,
+    body.dark-theme table,
+    body.dark-theme thead,
+    body.dark-theme tbody,
+    body.dark-theme th,
+    body.dark-theme td,
+    body.dark-theme tr {
+        background-color: transparent !important; 
+    }
+
+    /* Si tu sistema convierte las filas en "tarjetas" individuales en celular */
+    body.dark-theme .table-container tr,
+    body.dark-theme .reporte-container tr {
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid var(--border-login) !important;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3) !important;
+        margin-bottom: 15px !important;
+        border-radius: 15px;
+        display: block; /* Asegura el formato de tarjeta si aplica */
+    }
+
+    body.dark-theme table td {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        color: var(--text-dark) !important;
+    }
+
+    /* Si las celdas generan etiquetas de tÃ­tulo automÃ¡ticas en mÃ³vil (data-label) */
+    body.dark-theme table td::before {
+        color: var(--accent-login) !important;
+        font-weight: 700 !important;
+    }
 }
