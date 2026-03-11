@@ -1,0 +1,55 @@
+[23-Feb-2026 11:57:12 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.categoriaproducto' doesn't exist in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php:69
+Stack trace:
+#0 /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php(69): mysqli->prepare('\r\n    SELECT\r\n ...')
+#1 {main}
+  thrown in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php on line 69
+[23-Feb-2026 11:57:13 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.categoriaproducto' doesn't exist in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php:69
+Stack trace:
+#0 /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php(69): mysqli->prepare('\r\n    SELECT\r\n ...')
+#1 {main}
+  thrown in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php on line 69
+[23-Feb-2026 12:01:16 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.categoriaproducto' doesn't exist in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php:69
+Stack trace:
+#0 /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php(69): mysqli->prepare('\r\n    SELECT\r\n ...')
+#1 {main}
+  thrown in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php on line 69
+[23-Feb-2026 12:01:31 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.categoriaproducto' doesn't exist in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php:69
+Stack trace:
+#0 /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php(69): mysqli->prepare('\r\n    SELECT\r\n ...')
+#1 {main}
+  thrown in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php on line 69
+[23-Feb-2026 12:03:39 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.categoriaproducto' doesn't exist in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php:69
+Stack trace:
+#0 /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php(69): mysqli->prepare('\r\n    SELECT\r\n ...')
+#1 {main}
+  thrown in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php on line 69
+[23-Feb-2026 12:03:52 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.categoriaproducto' doesn't exist in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php:69
+Stack trace:
+#0 /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php(69): mysqli->prepare('\r\n    SELECT\r\n ...')
+#1 {main}
+  thrown in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php on line 69
+[23-Feb-2026 12:03:58 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.categoriaproducto' doesn't exist in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php:69
+Stack trace:
+#0 /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php(69): mysqli->prepare('\r\n    SELECT\r\n ...')
+#1 {main}
+  thrown in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php on line 69
+[23-Feb-2026 12:20:58 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.categoriaproducto' doesn't exist in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php:69
+Stack trace:
+#0 /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php(69): mysqli->prepare('\r\n    SELECT\r\n ...')
+#1 {main}
+  thrown in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php on line 69
+[23-Feb-2026 12:21:04 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.categoriaproducto' doesn't exist in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php:69
+Stack trace:
+#0 /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php(69): mysqli->prepare('\r\n    SELECT\r\n ...')
+#1 {main}
+  thrown in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php on line 69
+[23-Feb-2026 13:15:31 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.categoriaproducto' doesn't exist in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php:69
+Stack trace:
+#0 /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php(69): mysqli->prepare('\r\n    SELECT\r\n ...')
+#1 {main}
+  thrown in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php on line 69
+[23-Feb-2026 13:19:10 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.categoriaproducto' doesn't exist in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php:69
+Stack trace:
+#0 /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php(69): mysqli->prepare('\r\n    SELECT\r\n ...')
+#1 {main}
+  thrown in /home3/nedimico/abarrotesary.nedimi.com/public/vistas/exportar_reporte_general.php on line 69
