@@ -33,8 +33,9 @@ $pwdHash = password_hash($pwd, PASSWORD_DEFAULT);
 $stmtCheck = $conn->prepare("SELECT usr_Id FROM usuarios WHERE usr_Email = ? AND id_empresa = ?");
 $stmtCheck->bind_param("si", $email, $id_empresa);
 $stmtCheck->execute();
-if ($stmtCheck->get_result()->num_rows > 0) {
-    exit('ERROR_PASSWORD|Este correo electrónico ya está registrado.');
+    if ($stmtCheck->get_result()->num_rows > 0) {
+        echo 'ERROR_EMAIL|Este correo ya está registrado, por favor prueba con uno nuevo.';
+    exit();
 }
 
 // Lógica de Folio: Obtener el máximo folio actual de la empresa y sumar 1

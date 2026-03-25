@@ -12,7 +12,7 @@ if (!$id_empresa) {
 $rolUsuario = $_SESSION['usr_Rol'] ?? 'user';
 
 $sql = "SELECT id_Categoria, folio_categoria, nombre_categorio 
-        FROM CategoriaProducto 
+        FROM categoriaproducto 
         WHERE id_empresa = ? 
         ORDER BY folio_categoria ASC";
 

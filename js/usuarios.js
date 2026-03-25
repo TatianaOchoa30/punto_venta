@@ -63,6 +63,16 @@ document.addEventListener("DOMContentLoaded", function() {
             m.classList.remove('activo');
             const form = document.getElementById('formNuevoUsuario');
             if (form) form.reset();
+
+            // Resetear el estado del ojo al cerrar por seguridad
+            const pwdInput = document.getElementById('usr_Pwd');
+            const toggleIcon = document.getElementById('togglePassword');
+            if (pwdInput) pwdInput.type = 'password';
+            if (toggleIcon) {
+                toggleIcon.className = 'ri-eye-off-line';
+                toggleIcon.style.color = '#64748b';
+            }
+
             verificarModalesAbiertos();
         }
     };
@@ -103,19 +113,25 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     };
 
-    // --- ELIMINAR USUARIO ---
+// --- ELIMINAR USUARIO ---
     window.eliminarUsuario = function(id) {
         mostrarModal("error", "¿Estás seguro?", "Esta acción eliminará al usuario permanentemente de la base de datos.", function() {
             fetch('vistas/eliminar_usuario.php?id=' + id)
             .then(res => res.text())
             .then(res => {
-                const r = res.trim();
+                const r = res.trim().replace(/\n/g, '');
+                
+                // Mapeo de errores específicos
                 if (r === 'OK') {
                     mostrarModal("success", "¡Eliminado!", "El usuario ha sido borrado con éxito.", () => {
                         window.location.reload();
                     });
+                } else if (r === 'SELF_DELETE_BLOCK') {
+                    mostrarModal("error", "Acción denegada", "No puedes eliminar tu propia cuenta mientras estás en sesión.");
+                } else if (r === 'LAST_ADMIN') {
+                    mostrarModal("error", "Acción denegada", "No puedes eliminar a este usuario porque es el único Administrador que queda en tu empresa.");
                 } else {
-                    mostrarModal("error", "Error", "No se pudo eliminar el registro: " + r);
+                    mostrarModal("error", "Error", "No se pudo eliminar el registro. Intente de nuevo.");
                 }
             })
             .catch(err => {
@@ -146,17 +162,23 @@ document.addEventListener("DOMContentLoaded", function() {
             .then(res => res.text())
             .then(res => {
                 const r = res.trim();
+                
+                // Mapeo de errores específicos
                 if (r === 'OK') {
                     cerrarModalUsuario();
                     mostrarModal("success", "¡Registrado!", "Usuario creado correctamente.", () => {
                         window.location.reload();
                     });
                 } else if (r.includes("|")) {
-                    // Manejo de errores de validación (Password, Email duplicado)
-                    const msg = r.split("|")[1];
-                    mostrarModal("error", "Validación", msg);
+                    // Atrapa errores dinámicos (ej. Correo duplicado o Contraseña débil)
+                    const partes = r.split("|");
+                    mostrarModal("error", "Atención", partes[1]);
+                } else if (r === 'ERROR_CAMPOS_VACIOS') {
+                    mostrarModal("error", "Campos incompletos", "Por favor, llena todos los campos obligatorios.");
+                } else if (r === 'ERROR_PERMISOS') {
+                    mostrarModal("error", "Acceso denegado", "No tienes permisos de Administrador para realizar esta acción.");
                 } else {
-                    mostrarModal("error", "Error", "Ocurrió un problema: " + r);
+                    mostrarModal("error", "Error del servidor", "Ocurrió un problema: " + r);
                 }
             })
             .catch(err => {
@@ -179,13 +201,17 @@ document.addEventListener("DOMContentLoaded", function() {
             .then(res => res.text())
             .then(res => {
                 const r = res.trim();
+                
+                // Mapeo de errores específicos
                 if (r === 'OK') {
                     cerrarModalEditar();
                     mostrarModal("success", "¡Actualizado!", "Los cambios han sido guardados.", () => {
                         window.location.reload();
                     });
+                } else if (r === 'ERROR_SESION') {
+                    mostrarModal("error", "Acceso denegado", "Tu sesión expiró o no tienes permisos de administrador.");
                 } else {
-                    mostrarModal("error", "Error", "No se pudieron guardar los cambios en la base de datos.");
+                    mostrarModal("error", "Error", "No se pudieron guardar los cambios: " + r);
                 }
             })
             .catch(err => {
@@ -202,7 +228,6 @@ document.addEventListener("DOMContentLoaded", function() {
             const filas = document.querySelectorAll("#tablaUsuariosBody tr");
 
             filas.forEach(fila => {
-                // Saltar la fila si es la de "No hay resultados"
                 if (fila.querySelector('.empty')) return;
                 
                 const textoFila = fila.innerText.toLowerCase();
@@ -212,6 +237,22 @@ document.addEventListener("DOMContentLoaded", function() {
                     fila.style.display = "none";
                 }
             });
+        });
+    }
+
+    // --- VER/OCULTAR CONTRASEÑA (NUEVO) ---
+    const toggleBtn = document.getElementById('togglePassword');
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', function() {
+            const pwdInput = document.getElementById('usr_Pwd');
+            if (pwdInput) {
+                const isPwd = pwdInput.type === 'password';
+                pwdInput.type = isPwd ? 'text' : 'password';
+                
+                // Cambiar icono y color
+                this.className = isPwd ? 'ri-eye-line' : 'ri-eye-off-line';
+                this.style.color = isPwd ? '#17c3a5' : '#64748b';
+            }
         });
     }
 });

@@ -1,6 +1,8 @@
 <?php 
     ob_start();
     session_start();
+    $emailIntento = $_SESSION['email_intento'] ?? '';
+    unset($_SESSION['email_intento']);
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         require_once 'include/login.php';
     }
@@ -45,24 +47,50 @@
                 <h1 class="login-title">NEDIMI<span class="pos-highlight">POS</span></h1>
                 <p class="login-subtitle">Bienvenidos</p>
             </div>
+<?php if (isset($_GET['error'])): ?>
+                
+                <?php if ($_GET['error'] == "vencido"): ?>
+                    <div class="alert-container text-center">
+                        <i class="ri-error-warning-fill"></i>
+                        <span>Tu periodo de prueba ha terminado.</span>
+                    </div>
+                
+                    <?php
+                        $mensaje = "Hola, quiero activar mi sistema NEDIMIPOS. Mi cuenta esta vencida.";
+                        if (!empty($emailIntento)) {
+                            $mensaje .= " Mi correo es: " . $emailIntento;
+                        }
+                        $mensajeURL = urlencode($mensaje);
+                    ?>
+                
+                    <div class="whatsapp-container">
+                        <a href="https://wa.me/52164604183?text=<?= $mensajeURL ?>" 
+                           target="_blank" 
+                           class="btn-whatsapp">
+                           <i class="ri-whatsapp-line"></i> Activar cuenta
+                        </a>
+                    </div>
 
-            <?php if (isset($_GET['error'])): ?>
-                <div class="alert-container">
-                    <i class="ri-error-warning-fill"></i>
-                    <span>
-                        <?php 
-                            if($_GET['error'] == "vencido") echo "Tu periodo de prueba ha terminado.";
-                            elseif($_GET['error'] == "inactivo") echo "Cuenta suspendida. Contacta a soporte.";
-                            elseif($_GET['error'] == "credential-error") echo "Usuario o contraseña incorrectos.";
-                            else echo "Error al iniciar sesión.";
-                        ?>
-                    </span>
-                </div>
+                <?php else: ?>
+                    <div class="alert-container">
+                        <i class="ri-error-warning-fill"></i>
+                        <span>
+                            <?php 
+                                if($_GET['error'] == "inactivo") echo "Cuenta suspendida. Contacta a soporte.";
+                                elseif($_GET['error'] == "empty-fields") echo "Por favor, llena todos los campos.";
+                                elseif($_GET['error'] == "user-not-found") echo "El correo ingresado no est&aacute; registrado.";
+                                elseif($_GET['error'] == "wrong-pwd") echo "La contrase&ntilde;a es incorrecta.";
+                                else echo "Error al iniciar sesi&oacute;n.";
+                            ?>
+                        </span>
+                    </div>
+                <?php endif; ?>
+
             <?php endif; ?>
             <form class="login-form" method="POST" action="">
                 <div class="input-group">
                     <i class="ri-account-circle-fill input-icon"></i>
-                    <input name="username" type="text" placeholder="Usuario" required autocomplete="off">
+                    <input name="email" type="email" placeholder="Correo electr&oacute;nico" required autocomplete="off">
                 </div>
 
                 <div class="input-group">

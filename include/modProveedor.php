@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Validar nombre duplicado en otros registros
-    $check_sql = "SELECT id_Proveedor FROM Proveedores WHERE Nombre_proveedor = ? AND id_Proveedor != ? AND id_empresa = ?";
+    $check_sql = "SELECT id_Proveedor FROM proveedores WHERE Nombre_proveedor = ? AND id_Proveedor != ? AND id_empresa = ?";
     $check_stmt = $conn->prepare($check_sql);
     if ($check_stmt) {
         $check_stmt->bind_param("sii", $nombre, $id, $id_empresa);
@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $check_stmt->close();
     }
 
-    $sql = "UPDATE Proveedores SET Nombre_proveedor = ?, contacto_proveedor = ? WHERE id_Proveedor = ? AND id_empresa = ?";
+    $sql = "UPDATE proveedores SET Nombre_proveedor = ?, contacto_proveedor = ? WHERE id_Proveedor = ? AND id_empresa = ?";
     if ($stmt = $conn->prepare($sql)) {
         $stmt->bind_param("ssii", $nombre, $contacto, $id, $id_empresa);
         if ($stmt->execute()) {

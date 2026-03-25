@@ -12,8 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
 // 2. CARGA DE DATOS
 async function cargarCategorias() {
     try {
-        // Ajustamos ruta: subir dos niveles para llegar a include
-        const response = await fetch('../../include/data.php', {
+        // Ruta corregida: de public/ a include/ es solo un ../
+        const response = await fetch('../include/data.php', {
             method: "POST",
             body: JSON.stringify({ modulo: "categorias", accion: "listar" }),
             headers: {"Content-Type":"application/json"}
@@ -29,26 +29,51 @@ async function cargarCategorias() {
 function renderizarTablaCategorias(){
     const tbody = document.getElementById('tabla-body-categorias');
     if (!tbody) return;
+
     tbody.innerHTML = "";
+    if (listaCategorias.length === 0) {
+    const fila = document.createElement('tr');
+    fila.innerHTML = `
+        <td colspan="${userRole === 'admin' ? 3 : 2}" 
+            style="text-align: center; padding: 20px;">
+            No hay categorías registradas
+        </td>
+    `;
+    tbody.appendChild(fila);
+    return;
+}
+
     const inicio = (paginaActualCategoria-1) * filasPorPaginaCategoria;
     const fin = inicio + filasPorPaginaCategoria;
     const categoriasPagina = listaCategorias.slice(inicio, fin);
 
     categoriasPagina.forEach(cat => {
         const fila = document.createElement('tr');
+        let accionesHTML = "";
+
+        if (userRole === "admin") {
+            accionesHTML = `
+                <td class="acciones">
+                    <button class="btn-icon btn-edit" onclick="editarCategoria(${cat.id_Categoria}, event)">
+                        <i class="ri-edit-2-line"></i>
+                    </button>
+                    <button class="btn-icon btn-delete" onclick="eliminarCategoria(${cat.id_Categoria})">
+                        <i class="ri-delete-bin-line"></i>
+                    </button>
+                </td>
+            `;
+        }
+        
         fila.innerHTML = `
             <td><strong>#${cat.folio_categoria || cat.id_Categoria}</strong></td>
             <td class="cat-nombre"><span class="badge-cat">${cat.nombre_categorio}</span></td>
-            <td class="acciones">
-                <button class="btn-icon btn-edit" onclick="editarCategoria(${cat.id_Categoria}, event)">
-                    <i class="ri-edit-2-line"></i>
-                </button>
-                <button class="btn-icon btn-delete" onclick="eliminarCategoria(${cat.id_Categoria})">
-                    <i class="ri-delete-bin-line"></i>
-                </button>
-            </td>`;
+            ${accionesHTML}
+        `;
+
+        // 🔥 ESTA LÍNEA ES LA CLAVE
         tbody.appendChild(fila);
     });
+
     actualizarControlesPaginacion();
 }
 
@@ -61,8 +86,8 @@ function inicializarEventosUI() {
             e.preventDefault();
             const formData = new FormData(this);
             try {
-                // Asumiendo que tienes un addCategoria.php o usas modCategoria.php para ambos
-                const response = await fetch('../../include/addCategoria.php', { method: 'POST', body: formData });
+                // Ruta corregida
+                const response = await fetch('../include/addCategoria.php', { method: 'POST', body: formData });
                 const data = await response.json();
                 if (data.status === 'exito') {
                     cerrarModalPuro('addCategoria');
@@ -83,7 +108,8 @@ function inicializarEventosUI() {
             e.preventDefault();
             const formData = new FormData(this);
             try {
-                const response = await fetch('../../include/modCategoria.php', { method: 'POST', body: formData });
+                // Ruta corregida
+                const response = await fetch('../include/modCategoria.php', { method: 'POST', body: formData });
                 const texto = await response.text();
                 const data = JSON.parse(texto);
                 if (data.status === 'exito') {
@@ -127,7 +153,8 @@ window.eliminarCategoria = function(id) {
     newBtnOk.onclick = async () => {
         cerrarModalPuro("modalAlertas");
         try {
-            const res = await fetch('../../include/deleteCategoria.php?id=' + id);
+            // Ruta corregida
+            const res = await fetch('../include/deleteCategoria.php?id=' + id);
             const data = await res.json();
             if (data.status === 'exito') {
                 await cargarCategorias();
@@ -192,7 +219,8 @@ function inicializarBuscador() {
         timer = setTimeout(async () => {
             const termino = this.value.trim();
             if (!termino) { cargarCategorias(); return; }
-            const res = await fetch('../../include/data.php', {
+            // Ruta corregida
+            const res = await fetch('../include/data.php', {
                 method: "POST",
                 body: JSON.stringify({ modulo: "categorias", accion: "buscar", termino }),
                 headers: {"Content-Type":"application/json"}

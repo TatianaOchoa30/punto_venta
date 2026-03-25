@@ -15,20 +15,14 @@ if (!isset($_SESSION["usr_Id"]) || !isset($_SESSION["id_empresa"])) {
 }
 
 $nombre_usuario = $_SESSION["usr_Name"];
-$id_empresa = $_SESSION["id_empresa"]; // Variable clave para filtrar por empresa y folio
+$id_empresa = $_SESSION["id_empresa"]; 
 
 // 2. MANEJO DE VISTAS Y REPORTES
 $view = $_GET['view'] ?? 'inicio';
 $reporte = $_GET['reporte'] ?? null;
 
-/* =====================================================
-   EXPORTAR EXCEL (Lógica unificada por Folio)
-   ===================================================== */
+// EXPORTAR EXCEL
 if ($view === 'reportes' && isset($_GET['export']) && $_GET['export'] === 'excel') {
-    
-    // IMPORTANTE: Al incluir estos archivos aquí, ellos heredan $id_empresa
-    // En el SQL de estos archivos deberás cambiar "id_venta" por "folio_venta"
-    
     if ($reporte === 'ventas_dia' && isset($_GET['fecha'])) {
         include __DIR__ . '/vistas/reporte_ventas_dia.php';
         exit();
@@ -71,14 +65,48 @@ switch ($view) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <link rel="stylesheet" href="dashboard.css">
-    <link rel="stylesheet" href="inicio.css">
+    <link rel="stylesheet" href="dashboard.css?v=<?php echo time(); ?>">
+    
+    <?php 
+    // CARGA DINÁMICA DE CSS (Destruye el caché automáticamente)
+    $css_map = [
+        'inicio' => 'inicio.css',
+        'productos' => 'productos.css',
+        'ventas' => 'ventas.css',
+        'proveedores' => 'proveedores.css',
+        'categorias' => 'categorias.css',
+        'usuarios' => 'usuarios.css'
+    ];
+    if (isset($css_map[$view])) {
+        echo '<link rel="stylesheet" href="' . $css_map[$view] . '?v=' . time() . '">';
+    }
+    
+    if ($view === 'reportes') {
+        if ($reporte === 'ventas_dia') echo '<link rel="stylesheet" href="reporte_ventas_dia.css?v='.time().'">';
+        elseif ($reporte === 'ventas_semanal') echo '<link rel="stylesheet" href="reporte_ventas_semanal.css?v='.time().'">';
+        elseif ($reporte === 'ventas_mes') echo '<link rel="stylesheet" href="reporte_ventas_mensual.css?v='.time().'">';
+        elseif ($reporte === 'general') echo '<link rel="stylesheet" href="reporte_general.css?v='.time().'">';
+    }
+    ?>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
     
     <title><?php echo $titulo; ?></title>
     
     <link rel="icon" href="../css/logo.png?v=<?php echo time(); ?>" type="image/png">
+
+    <style>
+        body.dark-theme select {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+        body.dark-theme select option {
+            background-color: #0f172a !important; 
+            color: white !important;
+        }
+    </style>
 </head>
 
 <body class="dashboard">
@@ -199,30 +227,40 @@ switch ($view) {
 <?php endif; ?>
 
 <script>
-// Lógica de navegación y submenús
+// Lógica de navegación y sidebar
 const menuToggle = document.getElementById('menuToggle');
-const sidebarClose = document.getElementById('sidebarClose'); // <- Agregado
+const sidebarClose = document.getElementById('sidebarClose');
 const sidebar = document.getElementById('sidebar');
 
-// Abrir el menú
 menuToggle.addEventListener('click', () => {
     document.body.classList.add('menu-open');
 });
 
-// Cerrar el menú con la X (Móviles) <- AGREGADO
 sidebarClose.addEventListener('click', () => {
     document.body.classList.remove('menu-open');
 });
 
-// Desplegar submenús
+// DESPLEGAR SUBMENÚS (EFECTO ACORDEÓN)
 document.querySelectorAll('.submenu-toggle').forEach(item => {
     item.addEventListener('click', e => {
         e.preventDefault();
-        item.parentElement.classList.toggle('active');
+        
+        const parent = item.parentElement;
+        const isActive = parent.classList.contains('active');
+
+        // 1. Cerramos todos los demás submenús primero
+        document.querySelectorAll('.has-submenu').forEach(menu => {
+            menu.classList.remove('active');
+        });
+
+        // 2. Si el que clickeamos NO estaba abierto, lo abrimos
+        if (!isActive) {
+            parent.classList.add('active');
+        }
     });
 });
 
-// Modo oscuro
+// MODO OSCURO
 const themeBtn = document.getElementById('themeToggleDashboard');
 themeBtn.addEventListener('click', () => {
     const isDark = document.body.classList.toggle('dark-theme');

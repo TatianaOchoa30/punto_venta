@@ -162,3 +162,40 @@ tr:hover td { background: rgba(255,255,255,0.3); }
     .tabla-top td:nth-child(3)::before { content: "Vendidos" !important; }
     .tabla-top td:nth-child(4)::before { content: "Total Generado" !important; }
 }
+
+/* ==============================================================
+   CORRECCIÓN DEFINITIVA MODO OSCURO (TARJETA FOLIOS)
+============================================================== */
+body.dark-theme .sales-list-container {
+    /* Fondo oscuro exacto al de las otras tarjetas */
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(20px) !important;
+}
+
+body.dark-theme .sales-list-container h2 {
+    color: #ffffff !important; /* Título "Últimos Tickets" en blanco */
+}
+
+body.dark-theme .sale-item {
+    /* Los renglones de los tickets */
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: none !important;
+}
+
+body.dark-theme .sale-info strong {
+    color: #ffffff !important; /* Texto del Folio */
+}
+
+body.dark-theme .sale-sub {
+    color: rgba(255, 255, 255, 0.6) !important; /* Fecha y hora */
+}
+
+body.dark-theme .sale-total {
+    color: #17c3a5 !important; /* El precio en turquesa */
+}
+
+body.dark-theme .sale-icon {
+    background: linear-gradient(135deg, #17c3a5, #050335) !important;
+}

@@ -41,9 +41,9 @@ if (isset($_GET['export']) && $_GET['export'] === 'excel' && $fechaInicio && $fe
             COUNT(DISTINCT v.id_Venta) AS pedidos,
             COALESCE(SUM(d.subtotal), 0) AS ventas_totales,
             COALESCE(SUM(d.subtotal - (d.cantidad * COALESCE(d.costo_unitario, p.precio_proveedor, 0))), 0) AS ganancia_neta
-        FROM Venta v
-        INNER JOIN DetalleVenta d ON v.id_Venta = d.id_venta
-        INNER JOIN Producto p ON d.id_Producto = p.id_Producto
+        FROM venta v
+        INNER JOIN detalleventa d ON v.id_Venta = d.id_venta
+        INNER JOIN producto p ON d.id_Producto = p.id_Producto
         WHERE (v.Fecha BETWEEN ? AND ?) AND v.id_empresa = ?
     ";
     $stmtExcel = $conn->prepare($sqlResumenExcel);
@@ -59,10 +59,10 @@ if (isset($_GET['export']) && $_GET['export'] === 'excel' && $fechaInicio && $fe
             COALESCE(cp.nombre_categorio, 'Sin categoría') AS categoria,
             SUM(d.cantidad) AS vendidos,
             SUM(d.subtotal) AS total
-        FROM DetalleVenta d
-        INNER JOIN Producto p ON d.id_Producto = p.id_Producto
-        LEFT JOIN CategoriaProducto cp ON p.id_Categoria = cp.id_Categoria
-        INNER JOIN Venta v ON d.id_venta = v.id_Venta
+        FROM detalleventa d
+        INNER JOIN producto p ON d.id_Producto = p.id_Producto
+        LEFT JOIN categoriaproducto cp ON p.id_Categoria = cp.id_Categoria
+        INNER JOIN venta v ON d.id_venta = v.id_Venta
         WHERE (v.Fecha BETWEEN ? AND ?) AND v.id_empresa = ?
         GROUP BY p.id_Producto
         ORDER BY vendidos DESC
@@ -130,9 +130,9 @@ $sqlResumen = "
         COALESCE(SUM(dv.subtotal),0) AS ventas_totales,
         COUNT(DISTINCT v.id_Venta) AS pedidos,
         COALESCE(SUM(dv.subtotal - (dv.cantidad * COALESCE(dv.costo_unitario, p.precio_proveedor, 0))), 0) AS ganancia_neta
-    FROM Venta v
-    INNER JOIN DetalleVenta dv ON v.id_Venta = dv.id_venta
-    INNER JOIN Producto p ON dv.id_Producto = p.id_Producto
+    FROM venta v
+    INNER JOIN detalleventa dv ON v.id_Venta = dv.id_venta
+    INNER JOIN producto p ON dv.id_Producto = p.id_Producto
     WHERE (v.Fecha BETWEEN ? AND ?) AND v.id_empresa = ?
 ";
 $stmtResumen = $conn->prepare($sqlResumen);
@@ -152,10 +152,10 @@ $sqlTopProductos = "
         COALESCE(c.nombre_categorio, 'Sin categoría') AS categoria,
         SUM(dv.cantidad) AS vendidos,
         SUM(dv.subtotal) AS total
-    FROM DetalleVenta dv
-    INNER JOIN Venta v ON dv.id_venta = v.id_Venta
-    INNER JOIN Producto p ON dv.id_Producto = p.id_Producto
-    LEFT JOIN CategoriaProducto c ON p.id_Categoria = c.id_Categoria
+    FROM detalleventa dv
+    INNER JOIN venta v ON dv.id_venta = v.id_Venta
+    INNER JOIN producto p ON dv.id_Producto = p.id_Producto
+    LEFT JOIN categoriaproducto c ON p.id_Categoria = c.id_Categoria
     WHERE (v.Fecha BETWEEN ? AND ?) AND v.id_empresa = ?
     GROUP BY p.id_Producto
     ORDER BY vendidos DESC
@@ -169,7 +169,7 @@ $topProductos = $stmtTop->get_result();
 // 3. Últimos Tickets (USANDO FOLIO_VENTA)
 $sqlUltimasVentas = "
     SELECT folio_venta, total, Fecha, horaVenta
-    FROM Venta
+    FROM venta
     WHERE id_empresa = ?
     ORDER BY Fecha DESC, horaVenta DESC
     LIMIT 5

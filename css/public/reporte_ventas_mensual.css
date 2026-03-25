@@ -1,0 +1,165 @@
+/* ================= FUENTES Y VARIABLES ================= */
+* { box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+body { background-color: transparent; color: #1e293b; margin: 0; padding: 0; }
+
+.reporte-container { max-width: 100%; margin: 0 auto; }
+
+/* HEADER INTERNO */
+.header-glass {
+    margin-bottom: 20px; background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px); padding: 15px 25px;
+    border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.7);
+}
+.header-glass h1 { font-size: 24px; font-weight: 800; color: #050335; margin: 0 0 5px 0; }
+.header-glass p { margin: 0; color: #64748b; font-weight: 500; font-size: 1rem;}
+
+/* ================= CONTROLES SUPERIORES (FILTROS) ================= */
+.card.top-controls {
+    background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(20px);
+    border-radius: 25px; padding: 20px 25px; border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); margin-bottom: 15px;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 15px; flex-wrap: wrap;
+}
+
+.search-container.double-input { display: flex; gap: 15px; flex: 1; max-width: 400px; }
+.input-wrapper { flex: 1; }
+.input-wrapper label { display: block; font-size: 0.85rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 5px; }
+
+.filter-actions { display: flex; gap: 10px; }
+
+/* INPUTS Y SELECTS GLOBALES */
+input[type="number"], select {
+    width: 100%; padding: 12px 16px; border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.8); background: rgba(255, 255, 255, 0.7);
+    color: #1e293b; font-size: 15px !important; font-weight: 700; outline: none; transition: 0.2s; cursor: pointer;
+}
+input[type="number"]:focus, select:focus { background: #ffffff; border-color: #3381DF; box-shadow: 0 0 0 4px rgba(51, 129, 223, 0.15); }
+select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cpath fill='none' d='M0 0h24v24H0z'/%3E%3Cpath d='M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z' fill='rgba(51, 129, 223, 1)'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
+
+/* BOTONES */
+.btn-primary-glass {
+    background: linear-gradient(135deg, #050335, #0b0970); color: white;
+    border: none; padding: 12px 20px; border-radius: 14px; font-weight: 700;
+    font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s; height: 46px;
+}
+.btn-primary-glass:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(5,3,53,0.3); }
+
+.btn-success-glass {
+    background: linear-gradient(135deg, #16a34a, #22c55e); color: white;
+    border: none; padding: 12px 20px; border-radius: 14px; font-weight: 700;
+    font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s; height: 46px;
+}
+.btn-success-glass:hover:not([disabled]) { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(22,163,74,0.3); }
+.btn-success-glass[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+.resultados-texto { margin: 0 0 20px 5px; color: #64748b; font-size: 1.1rem; }
+.mb-4 { margin-bottom: 30px; }
+
+/* ================= TABLAS CRISTAL ================= */
+.table-container {
+    background: rgba(255, 255, 255, 0.5); border-radius: 20px;
+    padding: 20px; border: 1px solid rgba(255,255,255,0.7); overflow-x: auto;
+}
+.table-title { margin: 0 0 15px 0; color: #050335; font-size: 1.4rem; font-weight: 800; }
+
+table { width: 100%; border-collapse: collapse; min-width: 700px; }
+th { text-align: left; padding: 14px 10px; color: #64748b; font-weight: 700; font-size: 13px; text-transform: uppercase; border-bottom: 2px solid rgba(51, 129, 223, 0.1); }
+td { padding: 12px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.6); color: #1e293b; font-weight: 500; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.3); }
+
+/* ESTILOS DE TEXTO ESPECÍFICOS */
+.badge-cat { background: rgba(51, 129, 223, 0.15); color: #3381DF; padding: 6px 14px; border-radius: 12px; font-size: 1.1rem; font-weight: 800; display: inline-block; }
+.badge-hora { background: rgba(100, 116, 139, 0.15); color: #64748b; padding: 2px 6px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; display: inline-block; margin-top: 4px; }
+.prod-precio { font-weight: 800; color: #050335 !important; font-size: 1.1rem;}
+.ganancia-text { font-weight: 800; color: #16a34a !important; font-size: 1.1rem;}
+.col-cantidad { color: #3381DF; font-weight: 800; font-size: 1.1rem;}
+.productos-text { font-size: 0.9rem; color: #64748b; line-height: 1.4; max-width: 300px;}
+.hora-text { font-weight: 700; color: #050335; }
+
+/* ================= RESPONSIVE MÓVIL BLINDADO ================= */
+@media (max-width: 768px) {
+    .card.top-controls { flex-direction: column; align-items: stretch; padding: 15px; }
+    .search-container.double-input { max-width: 100%; flex-direction: row; gap: 10px;}
+    .filter-actions { flex-direction: column; margin-top: 10px;}
+    .btn-primary-glass, .btn-success-glass { justify-content: center; }
+
+    /* Transformación a Tarjetas */
+    .table-container { background: transparent; padding: 0; border: none; overflow-x: hidden; }
+    .table-title { text-align: center; margin-top: 15px; }
+    
+    table { width: 100%; min-width: 0 !important; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    thead { display: none !important; }
+    
+    tr { 
+        background: rgba(255, 255, 255, 0.95); 
+        border-radius: 18px; 
+        margin-bottom: 20px; 
+        padding: 15px; 
+        border: 1px solid rgba(255, 255, 255, 1); 
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    }
+    
+    /* Celdas Flexibles Forzadas */
+    td { 
+        display: flex !important; 
+        justify-content: space-between !important; 
+        align-items: center !important; 
+        padding: 10px 0 !important; 
+        border-bottom: 1px dashed #e2e8f0 !important; 
+        text-align: right; 
+    }
+    td:last-child {
+        border-bottom: none !important;
+    }
+    
+    /* Etiquetas Virtuales Forzadas */
+    td::before { 
+        display: block !important; 
+        font-weight: 700; 
+        color: #64748b; 
+        font-size: 0.85rem; 
+        text-transform: uppercase; 
+        flex-shrink: 0; 
+        margin-right: 15px; 
+    }
+    
+    /* =========================================
+       ETIQUETAS DEL RESUMEN FINANCIERO
+       ========================================= */
+    .tabla-resumen td:nth-child(1)::before { content: "Total ventas" !important; }
+    .tabla-resumen td:nth-child(2)::before { content: "Piezas (PZ)" !important; }
+    .tabla-resumen td:nth-child(3)::before { content: "Granel (KG)" !important; }
+    .tabla-resumen td:nth-child(4)::before { content: "Total Generado" !important; }
+    .tabla-resumen td:nth-child(5)::before { content: "Ganancia Neta" !important; }
+
+    /* =========================================
+       ETIQUETAS DEL DETALLE DE VENTAS
+       ========================================= */
+    .tabla-detalle td:nth-child(1)::before { content: "ID Venta" !important; }
+    .tabla-detalle td:nth-child(2)::before { content: "Fecha y Hora" !important; }
+    .tabla-detalle td:nth-child(3)::before { content: "Cliente" !important; }
+    
+    /* Resaltar la lista de productos comprados en una cajita interna */
+    .tabla-detalle td:nth-child(4) { 
+        flex-direction: column !important; 
+        align-items: flex-start !important; 
+        text-align: left; 
+        background: rgba(51, 129, 223, 0.05);
+        padding: 12px !important;
+        border-radius: 12px;
+        margin: 10px 0;
+        border: none !important;
+    }
+    .tabla-detalle td:nth-child(4)::before { 
+        content: "Productos Comprados" !important; 
+        margin-bottom: 8px; 
+        color: #3381DF;
+    }
+    
+    .tabla-detalle td:nth-child(5)::before { content: "Cant. PZ" !important; }
+    .tabla-detalle td:nth-child(6)::before { content: "Cant. KG" !important; }
+    .tabla-detalle td:nth-child(7)::before { content: "Total Venta" !important; }
+    .tabla-detalle td:nth-child(8)::before { content: "Ganancia" !important; }
+}

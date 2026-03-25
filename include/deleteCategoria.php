@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
     }
 
     // DELETE filtrado por id_empresa
-    $sql = "DELETE FROM CategoriaProducto WHERE id_Categoria = ? AND id_empresa = ?";
+    $sql = "DELETE FROM categoriaproducto WHERE id_Categoria = ? AND id_empresa = ?";
     
     if ($stmt = $conn->prepare($sql)) {
         $stmt->bind_param("ii", $id, $id_empresa);

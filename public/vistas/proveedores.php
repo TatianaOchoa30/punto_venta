@@ -5,17 +5,6 @@ $id_empresa = $_SESSION['id_empresa'] ?? null;
 if (!$id_empresa) { die("Acceso denegado."); }
 $rolUsuario = $_SESSION['usr_Rol'] ?? 'user';
 ?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proveedores | Cristal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="proveedores.css">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-</head>
-<body>
 
 <div class="header-glass">
     <h1><i class="ri-truck-line"></i> Gestión de Proveedores</h1>
@@ -65,11 +54,11 @@ $rolUsuario = $_SESSION['usr_Rol'] ?? 'user';
         <h3 class="modal-title-custom">Nuevo Proveedor</h3>
         <form id="formNuevoProveedor">
             <div class="input-group-modal">
-                <label>Nombre</label>
+                <label class="form-label">Nombre</label>
                 <input type="text" name="Nombre_proveedor" placeholder="Nombre de la empresa/persona" required>
             </div>
             <div class="input-group-modal">
-                <label>Contacto</label>
+                <label class="form-label">Contacto</label>
                 <input type="text" name="Contacto_proveedor" placeholder="Teléfono o Correo">
             </div>
             <div class="modal-footer-custom mt-3">
@@ -87,11 +76,11 @@ $rolUsuario = $_SESSION['usr_Rol'] ?? 'user';
         <form id="formEditarProveedor">
             <input type="hidden" name="id" id="modal-id-proveedor">
             <div class="input-group-modal">
-                <label>Nombre</label>
+                <label class="form-label">Nombre</label>
                 <input type="text" name="Nombre_proveedor" id="modal-nombre-proveedor" required>
             </div>
             <div class="input-group-modal">
-                <label>Contacto</label>
+                <label class="form-label">Contacto</label>
                 <input type="text" name="Contacto_proveedor" id="modal-contacto-proveedor">
             </div>
             <div class="modal-footer-custom mt-3">
@@ -112,7 +101,3 @@ $rolUsuario = $_SESSION['usr_Rol'] ?? 'user';
         </div>
     </div>
 </div>
-
-<script src="js/proveedores.js"></script>
-</body>
-</html>

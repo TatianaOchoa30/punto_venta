@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
     }
 
     // Seguridad: Se requiere que el ID coincida y pertenezca a la empresa
-    $sql = "UPDATE Producto SET estado = 0 WHERE id_Producto = ? AND id_empresa = ?";
+    $sql = "UPDATE producto SET estado = 0 WHERE id_Producto = ? AND id_empresa = ?";
     
     if ($stmt = $conn->prepare($sql)) {
         $stmt->bind_param("ii", $id, $id_empresa);
