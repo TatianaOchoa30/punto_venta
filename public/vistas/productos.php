@@ -11,20 +11,9 @@ if (!$id_empresa) {
 }
 
 // Consultas para llenar los select del modal
-$categorias = $conn->query("SELECT id_Categoria, nombre_categorio FROM CategoriaProducto WHERE id_empresa = $id_empresa ORDER BY nombre_categorio ASC");
-$proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM Proveedores WHERE id_empresa = $id_empresa ORDER BY Nombre_proveedor ASC");
+$categorias = $conn->query("SELECT id_Categoria, nombre_categorio FROM categoriaproducto WHERE id_empresa = $id_empresa ORDER BY nombre_categorio ASC");
+$proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM proveedores WHERE id_empresa = $id_empresa ORDER BY Nombre_proveedor ASC");
 ?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Productos | Cristal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="productos.css">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-</head>
-<body>
 
 <div class="header-glass">
     <h1>Catálogo de Productos</h1>
@@ -63,10 +52,10 @@ $proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM Proveedo
         </table>
     </div>
 
-    <div class="pagination">
-        <button type="button" id="btnPrev" onclick="cambiarPaginaProducto(-1)">Anterior</button>
-        <span id="pageIndicatorProducto">Página 1</span>
-        <button type="button" id="btnNext" onclick="cambiarPaginaProducto(1)">Siguiente</button>
+<div class="pagination">
+        <button type="button" id="btnPrev" class="btn-pag" onclick="cambiarPaginaProducto(-1)">Anterior</button>
+        <span id="pageIndicatorProducto" class="page-indicator">Página 1</span>
+        <button type="button" id="btnNext" class="btn-pag" onclick="cambiarPaginaProducto(1)">Siguiente</button>
     </div>
 </div>
 
@@ -75,9 +64,12 @@ $proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM Proveedo
         <span class="close btn-cerrar-modal">&times;</span>
         <h3 class="modal-title-custom">Agregar Producto</h3>
         <form id="formNuevoProducto">
+            
             <div class="input-group-modal">
-                <input name="nombre" placeholder="Nombre del producto" required>
+                <label class="form-label">Nombre del producto</label>
+                <input name="nombre" placeholder="Ej. Coca Cola 600ml" required>
             </div>
+            
             <div class="row-ajustada">
                 <div class="col-item">
                     <label class="form-label">$ Compra</label>
@@ -88,10 +80,11 @@ $proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM Proveedo
                     <input name="precio" type="number" step="0.01" placeholder="0.00" required>
                 </div>
             </div>
+            
             <div class="row-ajustada">
                 <div class="col-item">
                     <label class="form-label">Stock Inicial</label>
-                    <input name="stock" type="number" step="0.001" placeholder="0.000" required>
+                    <input name="stock" type="number" step="0.001" placeholder="0" required>
                 </div>
                 <div class="col-item">
                     <label class="form-label">Medida</label>
@@ -101,31 +94,39 @@ $proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM Proveedo
                     </select>
                 </div>
             </div>
-            <div class="search-container modal-search-compact">
-                <input name="Codigo_de_barras" id="modal-add-codigo" placeholder="Código de barras" required>
-                <button type="button" class="btn-scan scanner-trigger" data-target="modal-add-codigo">
-                    <i class="ri-qr-scan-2-line"></i>
-                </button>
+            
+            <div class="input-group-modal">
+                <label class="form-label">Código de barras</label>
+                <div class="search-container modal-search-compact">
+                    <input name="Codigo_de_barras" id="modal-add-codigo" placeholder="Escanear o teclear" required>
+                    <button type="button" class="btn-scan scanner-trigger" data-target="modal-add-codigo">
+                        <i class="ri-qr-scan-2-line"></i>
+                    </button>
+                </div>
             </div>
+            
             <div class="row-ajustada">
                 <div class="col-item">
+                    <label class="form-label">Categoría</label>
                     <select name="id_Categoria" required>
-                        <option value="">Categoría...</option>
+                        <option value="">Seleccionar...</option>
                         <?php $categorias->data_seek(0); while($c = $categorias->fetch_assoc()): ?>
                             <option value="<?= $c['id_Categoria'] ?>"><?= htmlspecialchars($c['nombre_categorio']) ?></option>
                         <?php endwhile; ?>
                     </select>
                 </div>
                 <div class="col-item">
+                    <label class="form-label">Proveedor</label>
                     <select name="id_Proveedor" required>
-                        <option value="">Proveedor...</option>
+                        <option value="">Seleccionar...</option>
                         <?php $proveedores->data_seek(0); while($p = $proveedores->fetch_assoc()): ?>
                             <option value="<?= $p['id_Proveedor'] ?>"><?= htmlspecialchars($p['Nombre_proveedor']) ?></option>
                         <?php endwhile; ?>
                     </select>
                 </div>
             </div>
-            <div class="modal-footer-custom">
+            
+            <div class="modal-footer-custom mt-3">
                 <button type="button" class="btn-secondary-glass btn-cerrar-modal">Cancelar</button>
                 <button class="btn-success-glass" type="submit">Guardar</button>
             </div>
@@ -139,9 +140,12 @@ $proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM Proveedo
         <h3 class="modal-title-custom">Modificar Producto</h3>
         <form id="formEditarProducto">
             <input type="hidden" name="id_Producto" id="modal-id-producto">
+            
             <div class="input-group-modal">
+                <label class="form-label">Nombre del producto</label>
                 <input name="nombre" id="modal-nombre-producto" placeholder="Nombre" required>
             </div>
+            
             <div class="row-ajustada">
                 <div class="col-item">
                     <label class="form-label">$ Compra</label>
@@ -152,6 +156,7 @@ $proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM Proveedo
                     <input name="precio" id="modal-precio-producto" type="number" step="0.01" required>
                 </div>
             </div>
+            
             <div class="row-ajustada">
                 <div class="col-item">
                     <label class="form-label">Stock Actual</label>
@@ -165,14 +170,20 @@ $proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM Proveedo
                     </select>
                 </div>
             </div>
-            <div class="search-container modal-search-compact">
-                <input name="Codigo_de_barras" id="modal-codigo-producto" placeholder="Código" required>
-                <button type="button" class="btn-scan scanner-trigger" data-target="modal-codigo-producto">
-                    <i class="ri-qr-scan-2-line"></i>
-                </button>
+            
+            <div class="input-group-modal">
+                <label class="form-label">Código de barras</label>
+                <div class="search-container modal-search-compact">
+                    <input name="Codigo_de_barras" id="modal-codigo-producto" placeholder="Código" required>
+                    <button type="button" class="btn-scan scanner-trigger" data-target="modal-codigo-producto">
+                        <i class="ri-qr-scan-2-line"></i>
+                    </button>
+                </div>
             </div>
+            
             <div class="row-ajustada">
                 <div class="col-item">
+                    <label class="form-label">Categoría</label>
                     <select name="id_Categoria" id="modal-categoria-producto" required>
                         <?php $categorias->data_seek(0); while($c = $categorias->fetch_assoc()): ?>
                             <option value="<?= $c['id_Categoria'] ?>"><?= htmlspecialchars($c['nombre_categorio']) ?></option>
@@ -180,6 +191,7 @@ $proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM Proveedo
                     </select>
                 </div>
                 <div class="col-item">
+                    <label class="form-label">Proveedor</label>
                     <select name="id_Proveedor" id="modal-proveedor-producto" required>
                         <?php $proveedores->data_seek(0); while($p = $proveedores->fetch_assoc()): ?>
                             <option value="<?= $p['id_Proveedor'] ?>"><?= htmlspecialchars($p['Nombre_proveedor']) ?></option>
@@ -187,7 +199,8 @@ $proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM Proveedo
                     </select>
                 </div>
             </div>
-            <div class="modal-footer-custom">
+            
+            <div class="modal-footer-custom mt-3">
                 <button type="button" class="btn-secondary-glass btn-cerrar-modal">Cancelar</button>
                 <button class="btn-success-glass" type="submit">Actualizar</button>
             </div>
@@ -199,7 +212,7 @@ $proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM Proveedo
     <div class="glass-modal text-center">
         <h3 id="tituloAlerta">Título</h3>
         <p id="textoAlerta">Mensaje de alerta...</p>
-        <div class="modal-footer-custom">
+        <div class="modal-footer-custom mt-3">
             <button id="btnCancelarAlerta" class="btn-secondary-glass">Cancelar</button>
             <button id="btnAceptarAlerta" class="btn-primary-glass">Aceptar</button>
         </div>
@@ -215,8 +228,4 @@ $proveedores = $conn->query("SELECT id_Proveedor, Nombre_proveedor FROM Proveedo
     </div>
 </div>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode"></script>
-<script src="js/productos.js"></script>
-</body>
-</html>

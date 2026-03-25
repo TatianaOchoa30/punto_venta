@@ -1,5 +1,20 @@
-
-[26-Feb-2026 15:19:41 America/Mexico_City] PHP Warning:  Undefined array key "precio_proveedor" in /home3/nedimico/abarrotesary.nedimi.com/include/modProduct.php on line 20
-[26-Feb-2026 15:19:55 America/Mexico_City] PHP Warning:  Undefined array key "precio_proveedor" in /home3/nedimico/abarrotesary.nedimi.com/include/modProduct.php on line 20
-[26-Feb-2026 15:22:05 America/Mexico_City] PHP Warning:  Undefined array key "precio_proveedor" in /home3/nedimico/abarrotesary.nedimi.com/include/modProduct.php on line 20
-[26-Feb-2026 15:22:22 America/Mexico_City] PHP Warning:  Undefined array key "precio_proveedor" in /home3/nedimico/abarrotesary.nedimi.com/include/modProduct.php on line 20
+[17-Mar-2026 08:54:22 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.Producto' doesn't exist in /home3/nedimico/public_html/nedimipos/puntodeventa/include/deleteProduct.php:29
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/include/deleteProduct.php(29): mysqli->prepare('UPDATE Producto...')
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/include/deleteProduct.php on line 29
+[17-Mar-2026 08:54:33 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.Producto' doesn't exist in /home3/nedimico/public_html/nedimipos/puntodeventa/include/deleteProduct.php:29
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/include/deleteProduct.php(29): mysqli->prepare('UPDATE Producto...')
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/include/deleteProduct.php on line 29
+[17-Mar-2026 08:56:35 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.Producto' doesn't exist in /home3/nedimico/public_html/nedimipos/puntodeventa/include/deleteProduct.php:29
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/include/deleteProduct.php(29): mysqli->prepare('UPDATE Producto...')
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/include/deleteProduct.php on line 29
+[17-Mar-2026 09:00:57 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nedimico_punto_venta.Producto' doesn't exist in /home3/nedimico/public_html/nedimipos/puntodeventa/include/deleteProduct.php:29
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/include/deleteProduct.php(29): mysqli->prepare('UPDATE Producto...')
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/include/deleteProduct.php on line 29

@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Verificar si el código de barras ya existe EN ESTA EMPRESA
-    $check_sql = "SELECT id_Producto FROM Producto WHERE Codigo_de_barras = ? AND id_empresa = ? AND estado = 1";
+    $check_sql = "SELECT id_Producto FROM producto WHERE Codigo_de_barras = ? AND id_empresa = ? AND estado = 1";
     $check_stmt = $conn->prepare($check_sql);
     
     if ($check_stmt) {
@@ -52,7 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // --- LÓGICA DE FOLIO PERSONALIZADO POR EMPRESA ---
-    $folio_sql = "SELECT COALESCE(MAX(folio_producto), 0) + 1 AS siguiente FROM Producto WHERE id_empresa = ?";
+    $folio_sql = "SELECT COALESCE(MAX(folio_producto), 0) + 1 AS siguiente FROM producto WHERE id_empresa = ?";
     $f_stmt = $conn->prepare($folio_sql);
     $f_stmt->bind_param("i", $id_empresa);
     $f_stmt->execute();
@@ -61,7 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $f_stmt->close();
 
     // Insertar incluyendo id_empresa y folio_producto
-    $sql = "INSERT INTO Producto (nombre, Precio, precio_proveedor, stock, unidad_medida, Codigo_de_barras, id_Categoria, id_Proveedor, id_empresa, folio_producto, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)";
+    $sql = "INSERT INTO producto (nombre, Precio, precio_proveedor, stock, unidad_medida, Codigo_de_barras, id_Categoria, id_Proveedor, id_empresa, folio_producto, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)";
     $stmt = $conn->prepare($sql);
     
     if ($stmt) {

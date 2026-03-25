@@ -19,11 +19,12 @@
 }
 
 * {
-    margin: 0;
     padding: 0;
     max-width: 100%;
     box-sizing: border-box;
     font-family: var(--body-font); /* Fuerza Poppins en botones, inputs, etc. */
+
+-webkit-tap-highlight-color: transparent; /* Elimina el recuadro azul al tocar */
 }
 
 html, body {
@@ -69,7 +70,7 @@ body.dashboard {
 }
 
 /* ==============================================================
-   2. SIDEBAR FLOTANTE (MEN�0�3 LATERAL)
+   2. SIDEBAR FLOTANTE (MENÚ LATERAL)
 ============================================================== */
 .sidebar {
     position: fixed;
@@ -99,7 +100,7 @@ body.dashboard {
 .sidebar::-webkit-scrollbar-thumb { background: rgba(5, 3, 53, 0.15); border-radius: 10px; }
 .sidebar::-webkit-scrollbar-thumb:hover { background: rgba(5, 3, 53, 0.3); }
 
-/* �0�1tems del Men�� */
+/* Ítems del Menú */
 .menu-list {
     list-style: none;
     padding: 0 20px;
@@ -136,11 +137,11 @@ body.dashboard {
 .menu-item a.active {
     background: rgba(255, 255, 255, 0.95);
     color: var(--color-7); /* Azul Marino para el texto activo (contraste) */
-    border-left-color: #17c3a5; /* L��nea indicadora Turquesa */
+    border-left-color: #17c3a5; /* Línea indicadora Turquesa */
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
-/* Bot��n de cerrar sesi��n */
+/* Botón de cerrar sesión */
 .menu-item.logout a { color: #ef4444; }
 .menu-item.logout a i { color: #ef4444; }
 .menu-item.logout a:hover { 
@@ -150,7 +151,7 @@ body.dashboard {
     color: #ef4444; 
 }
 
-/* Submen��s estilo Cristal */
+/* Submenús estilo Cristal */
 .has-submenu .submenu {
     max-height: 0; overflow: hidden; opacity: 0;
     list-style: none; margin: 0; padding: 0 10px;
@@ -222,7 +223,7 @@ body.dashboard {
 }
 .user-info i { font-size: 24px; color: white; line-height: 1; }
 
-/* Men�� hamburguesa (m��vil) */
+/* Menú hamburguesa (móvil) */
 .menu-toggle {
     background: rgba(255,255,255,0.5); border: 1px solid white;
     color: var(--color-7); font-size: 24px; cursor: pointer;
@@ -230,7 +231,7 @@ body.dashboard {
 }
 
 /* ==============================================================
-   4. �0�9REA DE CONTENIDO (MAIN)
+   4. ÁREA DE CONTENIDO (MAIN)
 ============================================================== */
 .main-content {
     padding: 120px 20px 40px calc(var(--sidebar-width) + 40px);
@@ -246,7 +247,7 @@ body.dashboard {
 .sidebar-close { display:none; }
 
 /* ==============================================================
-   5. RESPONSIVE (M�0�7VILES Y TABLETS)
+   5. RESPONSIVE (MÓVILES Y TABLETS)
 ============================================================== */
 @media (max-width: 1024px) {
     /* Topbar ocupa todo el ancho */
@@ -258,7 +259,7 @@ body.dashboard {
     .topbar-title { display: none; } 
     .menu-toggle { display: block; }
     
-    /* El men�� lateral se oculta y cambia su forma */
+    /* El menú lateral se oculta y cambia su forma */
     .sidebar {
         padding-top: 90px;
         transform: translateX(-120%);
@@ -268,7 +269,7 @@ body.dashboard {
         box-shadow: 10px 0 30px rgba(0,0,0,0.1);
     }
     
-    /* Bot��n X de cerrar men�� m��vil */
+    /* Botón X de cerrar menú móvil */
     .sidebar-close {
         display: none; position: absolute; top: 25px; right: 20px;
         background: #f1f5f9; color: var(--color-7); font-size: 22px;
@@ -276,7 +277,7 @@ body.dashboard {
         align-items: center; justify-content: center; cursor: pointer;
     }
     
-    /* El contenido central ignora el men�� */
+    /* El contenido central ignora el menú */
     .main-content {
         padding: 110px 15px 20px 15px !important;
         margin-left: 0;
@@ -288,7 +289,7 @@ body.dashboard {
 }
 
 /* ==============================================================
-   6. PROTECCI�0�7N �0�9REA DE REPORTES Y CARDS ORIGINALES
+   6. PROTECCIÓN ÁREA DE REPORTES Y CARDS ORIGINALES
 ============================================================== */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
 .card-original {
@@ -301,7 +302,7 @@ body.dashboard {
 .reporte-container { max-width: 1200px; margin: 0 auto; padding: 24px; }
 .reporte-container .page-title { display: none; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 2.1rem; color: #050335; margin-bottom: 28px; }
 
-/* ================= CORRECCI�0�7N DE ALINEACI�0�7N DE REPORTES (A LA IZQUIERDA) ================= */
+/* ================= CORRECCIÓN DE ALINEACIÓN DE REPORTES (A LA IZQUIERDA) ================= */
 .card.top-controls,
 .reporte-container .filters { 
     display: flex !important;
@@ -358,10 +359,11 @@ body.dashboard {
 }
 
 /* ==============================================================
-   7. MODO OSCURO (ID�0�7NTICO A LOGIN.CSS)
+   7. MODO OSCURO (IDÉNTICO A LOGIN.CSS)
 ============================================================== */
 body.dark-theme {
-    /* Variables extra��das directamente de tu login.css */
+    color-scheme: dark !important; /* <--- AGREGA ESTA LÍNEA */
+    /* Variables extraídas directamente de tu login.css */
     --bg-login: #0a0f1a;
     --card-login: rgba(255, 255, 255, 0.03);
     --border-login: rgba(255, 255, 255, 0.08);
@@ -391,7 +393,7 @@ body.dark-theme .topbar {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important; 
 }
 
-/* ================= MEN�0�3 LATERAL ================= */
+/* ================= MENÚ LATERAL ================= */
 body.dark-theme .menu-item a:hover { 
     background: rgba(255, 255, 255, 0.05); 
     color: #ffffff; 
@@ -416,7 +418,7 @@ body.dark-theme .pagination span {
     color: var(--text-dark) !important; 
 }
 
-/* BARRA SUPERIOR Y T�0�1TULOS EN MODO OSCURO (COLOR TURQUESA) */
+/* BARRA SUPERIOR Y TÍTULOS EN MODO OSCURO (COLOR TURQUESA) */
 body.dark-theme .topbar-title,
 body.dark-theme .welcome,
 body.dark-theme .header-glass h1 {
@@ -435,7 +437,36 @@ body.dark-theme .reporte-container .filter-date input {
     border-radius: 12px;
 }
 
-/* ================= TABLAS (CRISTALINAS Y N�0�1TIDAS) ================= */
+/* --- LÍNEA A AGREGAR PARA REPARAR CATEGORÍA Y PROVEEDOR --- */
+/* Esto obliga a que el desplegable sea oscuro SIEMPRE */
+body.dark-theme select {
+    background-color: #0a0f1a !important; 
+    color: #ffffff !important;
+    appearance: none; /* <--- ESTO ELIMINA EL ESTILO BLANCO DE WINDOWS */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    color-scheme: dark; /* Refuerzo local */
+}
+
+body.dark-theme select option {
+    background-color: #0a0f1a !important; /* Fondo sólido oscuro */
+    color: #ffffff !important;           /* Letras blancas */
+    padding: 12px !important;
+}
+
+/* Este parche es para que al abrirlo no se vea blanco en Chrome */
+body.dark-theme select:focus option {
+    background-color: #0a0f1a !important;
+}
+
+/* Mejora el aspecto del cuadro de selección al darle clic */
+body.dark-theme select:focus {
+    background-color: #161d2b !important;
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-login) !important;
+}
+
+/* ================= TABLAS (CRISTALINAS Y NÍTIDAS) ================= */
 body.dark-theme table th,
 body.dark-theme .table-container th,
 body.dark-theme th,
@@ -472,7 +503,7 @@ body.dark-theme .sale-total {
     font-weight: 800;
 }
 
-/* ================= BOTONES Y PAGINACI�0�7N ================= */
+/* ================= BOTONES Y PAGINACIÓN ================= */
 body.dark-theme .btn,
 body.dark-theme .reporte-container .btn,
 body.dark-theme .btn-primary-glass,
@@ -506,7 +537,7 @@ body.dark-theme #resultados_busqueda { background: var(--bg-login) !important; b
 body.dark-theme #resultados_busqueda li { border-bottom: 1px solid var(--border-login) !important; color: #fff; }
 body.dark-theme #resultados_busqueda li:hover { background: rgba(255, 255, 255, 0.05) !important; }
 
-/* ================= BOT�0�7N FLOTANTE MODO OSCURO ================= */
+/* ================= BOTÓN FLOTANTE MODO OSCURO ================= */
 body.dark-theme .theme-toggle { 
     background: var(--card-login) !important; 
     border: 1px solid var(--border-login) !important;
@@ -514,7 +545,7 @@ body.dark-theme .theme-toggle {
     box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important;
 }
 
-/* Bot��n de tema en el Dashboard */
+/* Botón de tema en el Dashboard */
 .theme-toggle {
     width: 45px;
     height: 45px;
@@ -530,7 +561,7 @@ body.dark-theme .theme-toggle {
 }
 
 .theme-toggle i {
-    font-size: 1.4rem; /* Tama�0�9o id��ntico al del login */
+    font-size: 1.4rem; /* Tamaño idéntico al del login */
 }
 
 /* Estado en Modo Oscuro */
@@ -586,4 +617,11 @@ body.dark-theme .tabla-detalle {
         color: var(--accent-login) !important;
         font-weight: 700 !important;
     }
+}
+
+/* PARCHE PARA SELECTS DENTRO DE MODALES */
+body.dark-theme .modal-content select,
+body.dark-theme .modal-content select option {
+    background-color: #121926 !important; /* Un azul muy oscuro sólido */
+    color: white !important;
 }

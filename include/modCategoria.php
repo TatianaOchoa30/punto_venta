@@ -23,7 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // 1. Verificar duplicados
     // Busca esta sección y déjala exactamente así:
-$check_sql = "SELECT id_Categoria FROM CategoriaProducto WHERE nombre_categorio = ? AND id_Categoria != ? AND id_empresa = ?";
+$check_sql = "SELECT id_Categoria FROM categoriaproducto WHERE nombre_categorio = ? AND id_Categoria != ? AND id_empresa = ?";
 $check_stmt = $conn->prepare($check_sql);
 
 if ($check_stmt) {
@@ -43,7 +43,7 @@ if ($check_stmt) {
 }
 
     // 2. Actualizar
-    $sql = "UPDATE CategoriaProducto SET nombre_categorio = ? WHERE id_Categoria = ? AND id_empresa = ?";
+    $sql = "UPDATE categoriaproducto SET nombre_categorio = ? WHERE id_Categoria = ? AND id_empresa = ?";
     if ($stmt = $conn->prepare($sql)) {
         $stmt->bind_param("sii", $nombre, $id, $id_empresa);
         if ($stmt->execute()) {

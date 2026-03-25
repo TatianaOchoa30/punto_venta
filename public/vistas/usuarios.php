@@ -24,7 +24,7 @@ $stmtTotal->execute();
 $totalUsuarios = $stmtTotal->get_result()->fetch_assoc()['total'];
 $totalPaginas = ($totalUsuarios > 0) ? ceil($totalUsuarios / $usuariosPorPagina) : 1;
 
-// Consulta con nombres exactos de tu DB: usr_Id, folio_usuario, usr_name, usr_Email, usr_Rol
+// Consulta
 $sql = "SELECT usr_Id, folio_usuario, usr_name, usr_Email, usr_Rol FROM usuarios WHERE id_empresa = ? ORDER BY folio_usuario ASC LIMIT ? OFFSET ?";
 $stmtList = $conn->prepare($sql);
 $stmtList->bind_param("iii", $id_empresa, $usuariosPorPagina, $offset);
@@ -109,7 +109,14 @@ $result = $stmtList->get_result();
         <form id="formNuevoUsuario">
             <div class="input-group-modal"><input type="text" name="usr_Name" placeholder="Nombre completo" required></div>
             <div class="input-group-modal"><input type="email" name="usr_Email" placeholder="Correo electrónico" required></div>
-            <div class="input-group-modal"><input type="password" name="usr_Pwd" placeholder="Contraseña" required></div>
+            
+            <div class="input-group-modal" style="position: relative;">
+                <input type="password" name="usr_Pwd" id="usr_Pwd" placeholder="Contraseña" required style="width: 100%; padding-right: 40px;">
+                <i class="ri-eye-off-line" id="togglePassword" 
+                   style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #64748b; font-size: 1.2rem; z-index: 10;">
+                </i>
+            </div>
+
             <div class="input-group-modal">
                 <select name="usr_Rol" required>
                     <option value="usuario">Usuario Regular</option>
@@ -156,5 +163,3 @@ $result = $stmtList->get_result();
         </div>
     </div>
 </div>
-
-<script src="vistas/usuarios.js"></script>

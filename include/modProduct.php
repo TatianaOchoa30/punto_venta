@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
-    $check_sql = "SELECT id_Producto FROM Producto WHERE Codigo_de_barras = ? AND id_Producto != ? AND id_empresa = ? AND estado = 1";
+    $check_sql = "SELECT id_Producto FROM producto WHERE Codigo_de_barras = ? AND id_Producto != ? AND id_empresa = ? AND estado = 1";
     $check_stmt = $conn->prepare($check_sql);
     if ($check_stmt) {
         $check_stmt->bind_param("sii", $codigo, $id, $id_empresa);
@@ -48,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $check_stmt->close();
     }
 
-    $sql = "UPDATE Producto 
+    $sql = "UPDATE producto 
             SET nombre=?, Precio=?, precio_proveedor=?, stock=?, unidad_medida=?, Codigo_de_barras=?, id_Categoria=?, id_Proveedor=? 
             WHERE id_Producto=? AND id_empresa=?";
     

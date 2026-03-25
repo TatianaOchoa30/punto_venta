@@ -6,16 +6,15 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 }
 
 // 1. Recoger datos y limpiar espacios
-$username = trim($_POST["username"] ?? "");
+$email = trim($_POST["email"] ?? ""); 
 $pwd = $_POST["pwd"] ?? "";
 
-// Importante: Asegurar rutas correctas de los archivos requeridos
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/functions.php';
 
 // 2. Validación de campos vacíos
-if (emptyInputLogin($username, $pwd) !== false) {
-    header("Location: index.php?error=login-error");
+if (empty($email) || empty($pwd)) {
+    header("Location: index.php?error=empty-fields");
     exit();
 }
 
@@ -23,7 +22,7 @@ if (emptyInputLogin($username, $pwd) !== false) {
 $sql = "SELECT u.*, e.fecha_vencimiento, e.estado_servicio 
         FROM usuarios u 
         INNER JOIN empresas e ON u.id_empresa = e.id_empresa 
-        WHERE u.usr_Email = ? OR u.usr_Name = ?;";
+        WHERE u.usr_Email = ?;";
 
 $stmt = mysqli_stmt_init($conn);
 if (!mysqli_stmt_prepare($stmt, $sql)) {
@@ -31,7 +30,7 @@ if (!mysqli_stmt_prepare($stmt, $sql)) {
     exit();
 }
 
-mysqli_stmt_bind_param($stmt, "ss", $username, $username);
+mysqli_stmt_bind_param($stmt, "s", $email);
 mysqli_stmt_execute($stmt);
 $resultData = mysqli_stmt_get_result($stmt);
 
@@ -49,6 +48,9 @@ if ($row = mysqli_fetch_assoc($resultData)) {
         // 6. Verificar VENCIMIENTO
         $hoy = date('Y-m-d');
         if ($hoy > $row['fecha_vencimiento']) {
+            if (session_status() === PHP_SESSION_NONE) { session_start(); }
+            // GUARDAMOS EL CORREO PARA USARLO EN EL LOGIN
+            $_SESSION['email_intento'] = $email;
             header("Location: index.php?error=vencido");
             exit();
         }
@@ -65,21 +67,17 @@ if ($row = mysqli_fetch_assoc($resultData)) {
         $_SESSION["usr_Rol"] = $row["usr_Rol"];
         $_SESSION["id_empresa"] = $row["id_empresa"]; // FILTRO MAESTRO
 
-        /* ============================================================
-        CAMBIO CRÍTICO AQUÍ:
-        Redirigimos al DASHBOARD, no a la vista interna.
-        El Dashboard se encargará de incluir el inicio.php correctamente.
-        ============================================================
-        */
         header("Location: public/dashboard.php?view=inicio");
         exit();
 
     } else {
-        header("Location: index.php?error=credential-error");
+        // ERROR ESPECÍFICO 1: El correo existe, pero la contraseña está mal
+        header("Location: index.php?error=wrong-pwd");
         exit();
     }
 } else {
-    header("Location: index.php?error=credential-error");
+    // ERROR ESPECÍFICO 2: El correo no existe en la base de datos
+    header("Location: index.php?error=user-not-found");
     exit();
 }
 

@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
     }
 
     // DELETE filtrado por id_empresa por seguridad
-    $sql = "DELETE FROM Proveedores WHERE id_Proveedor = ? AND id_empresa = ?";
+    $sql = "DELETE FROM proveedores WHERE id_Proveedor = ? AND id_empresa = ?";
     
     if ($stmt = $conn->prepare($sql)) {
         $stmt->bind_param("ii", $id, $id_empresa);

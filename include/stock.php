@@ -1,58 +1,38 @@
 <?php
-header('Content-Type: application/json');
-require_once 'config.php';
 session_start();
+require_once 'config.php';
 
-// 1. VALIDAR AUTORIZACI脫N
-if (!isset($_SESSION["id_empresa"])) {
-    echo json_encode([
-        "exito" => false,
-        "mensaje" => "Acceso denegado: Sesi贸n expirada"
-    ]);
-    exit();
+header('Content-Type: application/json');
+
+$data = json_decode(file_get_contents("php://input"), true);
+$id = $data['id'] ?? null;
+$id_empresa = $_SESSION['id_empresa'] ?? null;
+
+if (!$id || !$id_empresa) {
+    echo json_encode(['exito' => false, 'mensaje' => 'Datos insuficientes.']);
+    exit;
 }
 
-$id_empresa = $_SESSION['id_empresa'];
-$input = json_decode(file_get_contents('php://input'), true);
+// AQUÍ ESTABA EL ERROR: Se cambió 'Producto' a 'producto'
+$sql = "SELECT stock FROM producto WHERE id_Producto = ? AND id_empresa = ?";
+$stmt = $conn->prepare($sql);
 
-// 2. VALIDAR PAR脕METROS DE ENTRADA
-if (!isset($input['id']) || empty($input['id'])) {
-    echo json_encode([
-        "exito" => false,
-        "mensaje" => "ID de producto no especificado"
-    ]);
-    exit();
+if (!$stmt) {
+    echo json_encode(['exito' => false, 'mensaje' => 'Error de consulta en la BD.']);
+    exit;
 }
 
-$idProducto = intval($input['id']);
+$stmt->bind_param("ii", $id, $id_empresa);
+$stmt->execute();
+$resultado = $stmt->get_result();
 
-// 3. CONSULTA DE STOCK FILTRADA POR EMPRESA
-// Garantiza que un usuario no pueda ver stock de productos de otra empresa
-try {
-    $sql = "SELECT stock FROM Producto WHERE id_Producto = ? AND id_empresa = ? LIMIT 1";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("ii", $idProducto, $id_empresa);
-    $stmt->execute();
-    $result = $stmt->get_result()->fetch_assoc();
-
-    if ($result) {
-        echo json_encode([
-            "exito" => true,
-            "stock" => floatval($result['stock']) // floatval permite manejar decimales (KG)
-        ]);
-    } else {
-        echo json_encode([
-            "exito" => false,
-            "mensaje" => "El producto no pertenece a su inventario"
-        ]);
-    }
-
-    $stmt->close();
-} catch (Exception $e) {
-    echo json_encode([
-        "exito" => false,
-        "mensaje" => "Error interno del servidor"
-    ]);
+if ($resultado->num_rows > 0) {
+    $fila = $resultado->fetch_assoc();
+    echo json_encode(['exito' => true, 'stock' => floatval($fila['stock'])]);
+} else {
+    echo json_encode(['exito' => false, 'mensaje' => 'Producto no encontrado en esta empresa.']);
 }
 
+$stmt->close();
 $conn->close();
+?>

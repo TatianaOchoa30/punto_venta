@@ -25,7 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // VALIDACIÓN: Verificar duplicado en la misma empresa
     // Quita el "AND estado = 1"
-    $check_sql = "SELECT id_Categoria FROM CategoriaProducto WHERE nombre_categorio = ? AND id_empresa = ?";
+    $check_sql = "SELECT id_Categoria FROM categoriaproducto WHERE nombre_categorio = ? AND id_empresa = ?";
     $check_stmt = $conn->prepare($check_sql);
     
     if ($check_stmt) {
@@ -42,7 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // --- LÓGICA DE FOLIO POR EMPRESA ---
-    $folio_sql = "SELECT COALESCE(MAX(folio_categoria), 0) + 1 AS siguiente FROM CategoriaProducto WHERE id_empresa = ?";
+    $folio_sql = "SELECT COALESCE(MAX(folio_categoria), 0) + 1 AS siguiente FROM categoriaproducto WHERE id_empresa = ?";
     $f_stmt = $conn->prepare($folio_sql);
     $f_stmt->bind_param("i", $id_empresa);
     $f_stmt->execute();
@@ -52,7 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
             
     // --- LÓGICA DE INSERCIÓN ---
-    $sql = "INSERT INTO CategoriaProducto (nombre_categorio, id_empresa, folio_categoria) VALUES (?, ?, ?)";
+    $sql = "INSERT INTO categoriaproducto (nombre_categorio, id_empresa, folio_categoria) VALUES (?, ?, ?)";
     $stmt = $conn->prepare($sql);
     
     if ($stmt) {

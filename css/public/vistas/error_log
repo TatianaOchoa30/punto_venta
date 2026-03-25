@@ -1,0 +1,95 @@
+[17-Mar-2026 09:17:06 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'alex@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php:51
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php(51): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php on line 51
+[17-Mar-2026 09:17:16 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'alex@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php:51
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php(51): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php on line 51
+[18-Mar-2026 09:44:00 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'usuario@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php:51
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php(51): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php on line 51
+[18-Mar-2026 09:44:10 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'usuario@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php:51
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php(51): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php on line 51
+[18-Mar-2026 09:44:27 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'usuario@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php:51
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php(51): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php on line 51
+[20-Mar-2026 08:13:44 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'usuario@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php:51
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php(51): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php on line 51
+[20-Mar-2026 08:16:18 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'usuario@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php:51
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php(51): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php on line 51
+[20-Mar-2026 08:20:19 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'usuario@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php:22
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php(22): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php on line 22
+[20-Mar-2026 08:27:21 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'usuario@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php:51
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php(51): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php on line 51
+[20-Mar-2026 08:32:38 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'usuario@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php:52
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php(52): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/nuevo_usuario.php on line 52
+[20-Mar-2026 13:16:17 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'adolfolp55@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php:22
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php(22): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php on line 22
+[20-Mar-2026 13:21:54 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'adolfolp55@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php:22
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php(22): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php on line 22
+[20-Mar-2026 13:22:39 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'adolfolp55@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php:22
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php(22): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php on line 22
+[20-Mar-2026 13:23:28 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'adolfolp55@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php:22
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php(22): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php on line 22
+[20-Mar-2026 13:24:18 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'adolfolp55@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php:22
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php(22): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php on line 22
+[20-Mar-2026 13:26:24 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'adolfolp55@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php:34
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php(34): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php on line 34
+[20-Mar-2026 13:26:26 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'adolfolp55@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php:34
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php(34): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php on line 34
+[20-Mar-2026 13:26:38 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'adolfolp55@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php:34
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php(34): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php on line 34
+[20-Mar-2026 13:27:03 America/Mexico_City] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'adolfolp55@gmail.com' for key 'usr_Email' in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php:34
+Stack trace:
+#0 /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php(34): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home3/nedimico/public_html/nedimipos/puntodeventa/public/vistas/editar_usuario.php on line 34

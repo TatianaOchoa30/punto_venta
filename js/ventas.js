@@ -236,6 +236,7 @@ $(document).ready(function () {
     });
 
     $("#btn-confirmar-pago").click(function () {
+        const btnPago = $(this);
         const totalVenta = carrito.reduce((sum, item) => sum + item.subtotal, 0);
         const montoRecibido = parseFloat($("#monto-recibido").val());
 
@@ -243,6 +244,9 @@ $(document).ready(function () {
             mostrarModalMensaje("Pago insuficiente", "El monto recibido es menor al total.", "error");
             return;
         }
+
+        // Bloquear botón para evitar doble clic
+        btnPago.prop("disabled", true).html('<i class="ri-time-line"></i> Procesando...');
 
         const datosVenta = {
             tipo: "guardar_venta",
@@ -261,8 +265,8 @@ $(document).ready(function () {
                 if (response.exito) {
                     modalPago.fadeOut();
                     mostrarModalMensaje(
-                        "Venta Registrada",
-                        `Folio: ${response.folio}\nCambio: $${response.cambio.toFixed(2)}`,
+                        "Cambio",
+                        `$${response.cambio.toFixed(2)}`,
                         "success"
                     );
                     carrito = [];
@@ -274,6 +278,10 @@ $(document).ready(function () {
             },
             error: function () {
                 mostrarModalMensaje("Error Crítico", "No se pudo conectar con el servidor.", "error");
+            },
+            complete: function () {
+                // Restaurar botón
+                btnPago.prop("disabled", false).html('<i class="ri-check-double-line"></i> Aceptar Pago y Finalizar');
             }
         });
     });

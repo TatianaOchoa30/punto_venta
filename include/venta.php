@@ -57,7 +57,7 @@ try {
     // ==================================================
     // 3. LÓGICA DE FOLIO CORRELATIVO POR EMPRESA
     // ==================================================
-    $sqlFolio = "SELECT COALESCE(MAX(folio_venta), 0) + 1 AS proximo_folio FROM Venta WHERE id_empresa = ?";
+    $sqlFolio = "SELECT COALESCE(MAX(folio_venta), 0) + 1 AS proximo_folio FROM venta WHERE id_empresa = ?";
     $stmtF = $conn->prepare($sqlFolio);
     $stmtF->bind_param("i", $idEmpresa);
     $stmtF->execute();
@@ -68,7 +68,7 @@ try {
     // ==================================================
     // 4. INSERTAR CABECERA DE LA VENTA
     // ==================================================
-    $sqlVenta = "INSERT INTO Venta (Fecha, horaVenta, total, cambio, id_Usuario, id_empresa, cliente, folio_venta) 
+    $sqlVenta = "INSERT INTO venta (Fecha, horaVenta, total, cambio, id_Usuario, id_empresa, cliente, folio_venta) 
                  VALUES (CURDATE(), CURTIME(), ?, ?, ?, ?, ?, ?)";
     
     $stmtVenta = $conn->prepare($sqlVenta);
@@ -86,16 +86,16 @@ try {
     
     // Preparamos las sentencias fuera del bucle para mayor eficiencia
     $stmtDetalle = $conn->prepare(
-        "INSERT INTO DetalleVenta (id_venta, id_Producto, cantidad, PrecioUnitario, subtotal, costo_unitario) 
+        "INSERT INTO detalleventa (id_venta, id_Producto, cantidad, PrecioUnitario, subtotal, costo_unitario) 
          VALUES (?, ?, ?, ?, ?, ?)"
     );
 
     $stmtStock = $conn->prepare(
-        "SELECT stock, precio_proveedor FROM Producto WHERE id_Producto = ? AND id_empresa = ?"
+        "SELECT stock, precio_proveedor FROM producto WHERE id_Producto = ? AND id_empresa = ?"
     );
 
     $stmtUpdateStock = $conn->prepare(
-        "UPDATE Producto SET stock = stock - ? WHERE id_Producto = ? AND id_empresa = ?"
+        "UPDATE producto SET stock = stock - ? WHERE id_Producto = ? AND id_empresa = ?"
     );
 
     foreach ($productos as $prod) {

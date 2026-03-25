@@ -34,6 +34,35 @@ function cerrarModal(id) {
 }
 
 /* ================= INICIO ================= */
+
+
+// --- CONTROL DINÁMICO DE DECIMALES ---
+    const cambiarPasoStock = (idSelect, idInput, isForm = false) => {
+        const selectUnidad = document.getElementById(idSelect);
+        // Si es formulario busca por name="stock", si no, usa el ID directo
+        const inputStock = isForm ? document.querySelector(`#${idInput} input[name="stock"]`) : document.getElementById(idInput);
+        
+        if (selectUnidad && inputStock) {
+            selectUnidad.addEventListener('change', function() {
+                if (this.value === 'PZ') {
+                    inputStock.step = '1';
+                    inputStock.placeholder = '0';
+                    // Si ya había escrito un decimal y cambia a PZ, lo redondeamos hacia abajo
+                    if (inputStock.value) inputStock.value = Math.floor(inputStock.value); 
+                } else {
+                    inputStock.step = '0.001';
+                    inputStock.placeholder = '0.000';
+                }
+            });
+        }
+    };
+    
+    cambiarPasoStock('modal-unidad-producto-add', 'formNuevoProducto', true);
+    cambiarPasoStock('modal-unidad-producto-edit', 'modal-stock-producto', false);
+    // --------------------------------------
+
+
+
 document.addEventListener("DOMContentLoaded", () => {
     // Carga inicial
     enviarDatosProductos();
@@ -283,7 +312,8 @@ window.editarProducto = function(id, event) {
     // Sincronizar unidad en el modal de edición
     const unidad = fila.dataset.unidad; 
     document.getElementById('modal-unidad-producto-edit').value = unidad; 
-
+    // Forzamos a que reaccione y cambie los decimales según lo que traiga la base de datos
+    document.getElementById('modal-unidad-producto-edit').dispatchEvent(new Event('change'));
     abrirModal('modProducto');
 };
 
@@ -359,6 +389,19 @@ window.eliminarProducto = function(id) {
 /* ================= ENVÍO DE FORMULARIOS ================= */
 document.getElementById('formNuevoProducto')?.addEventListener('submit', function(e) {
     e.preventDefault();
+    // --- VALIDACIÓN ESTRICTA DE STOCK ---
+        const stockFormateado = Number(this.querySelector('input[name="stock"]').value);
+        const unidadSeleccionada = this.querySelector('select[name="unidad_medida"]').value;
+
+        if (stockFormateado < 0) {
+            mostrarAlertaSimple("error", "Stock Inválido", "El stock no puede ser un número negativo.");
+            return; // Detiene el guardado
+        }
+        if (unidadSeleccionada === 'PZ' && !Number.isInteger(stockFormateado)) {
+            mostrarAlertaSimple("error", "Decimales no permitidos", "Los productos por Pieza (PZ) deben ser números enteros.");
+            return; // Detiene el guardado
+        }
+        // ------------------------------------
     fetch('../include/addProduct.php', { method: 'POST', body: new FormData(this) })
     .then(res => res.json())
     .then(data => {
@@ -375,6 +418,19 @@ document.getElementById('formNuevoProducto')?.addEventListener('submit', functio
 
 document.getElementById('formEditarProducto')?.addEventListener('submit', function(e) {
     e.preventDefault();
+    // --- VALIDACIÓN ESTRICTA DE STOCK ---
+        const stockFormateado = Number(this.querySelector('input[name="stock"]').value);
+        const unidadSeleccionada = this.querySelector('select[name="unidad_medida"]').value;
+
+        if (stockFormateado < 0) {
+            mostrarAlertaSimple("error", "Stock Inválido", "El stock no puede ser un número negativo.");
+            return; // Detiene el guardado
+        }
+        if (unidadSeleccionada === 'PZ' && !Number.isInteger(stockFormateado)) {
+            mostrarAlertaSimple("error", "Decimales no permitidos", "Los productos por Pieza (PZ) deben ser números enteros.");
+            return; // Detiene el guardado
+        }
+        // ------------------------------------
     fetch('../include/modProduct.php', { method: 'POST', body: new FormData(this) })
     .then(res => res.json())
     .then(data => {

@@ -38,7 +38,7 @@ switch ($modulo) {
                 echo json_encode($respuesta);
                 exit();
             }
-            $sql = "SELECT stock FROM Producto WHERE id_Producto = ? AND id_empresa = ? LIMIT 1";
+            $sql = "SELECT stock FROM producto WHERE id_Producto = ? AND id_empresa = ? LIMIT 1";
             $stmt = $conn->prepare($sql);
             $stmt->bind_param("ii", $id_prod, $id_empresa);
             $stmt->execute();
@@ -57,9 +57,9 @@ switch ($modulo) {
                         p.unidad_medida, p.Codigo_de_barras, p.id_Categoria, 
                         COALESCE(c.nombre_categorio, 'Sin categoría') AS nombre_categorio, 
                         p.id_Proveedor, COALESCE(pr.Nombre_proveedor, 'Sin proveedor') AS Nombre_proveedor
-                    FROM Producto p
-                    LEFT JOIN CategoriaProducto c ON p.id_Categoria = c.id_Categoria
-                    LEFT JOIN Proveedores pr ON p.id_Proveedor = pr.id_Proveedor
+                    FROM producto p
+                    LEFT JOIN categoriaproducto c ON p.id_Categoria = c.id_Categoria
+                    LEFT JOIN proveedores pr ON p.id_Proveedor = pr.id_Proveedor
                     WHERE p.estado = 1 AND p.id_empresa = ?
                     ORDER BY p.id_Producto ASC
                     LIMIT " . MAX_PETICION;
@@ -80,9 +80,9 @@ switch ($modulo) {
                         p.unidad_medida, p.Codigo_de_barras, p.id_Categoria, 
                         COALESCE(c.nombre_categorio, 'Sin categoría') AS nombre_categorio, 
                         p.id_Proveedor, COALESCE(pr.Nombre_proveedor, 'Sin proveedor') AS Nombre_proveedor
-                    FROM Producto p
-                    LEFT JOIN CategoriaProducto c ON p.id_Categoria = c.id_Categoria
-                    LEFT JOIN Proveedores pr ON p.id_Proveedor = pr.id_Proveedor
+                    FROM producto p
+                    LEFT JOIN categoriaproducto c ON p.id_Categoria = c.id_Categoria
+                    LEFT JOIN proveedores pr ON p.id_Proveedor = pr.id_Proveedor
                     WHERE p.estado = 1 AND p.id_empresa = ? 
                     AND (p.nombre LIKE ? OR p.Codigo_de_barras LIKE ?)
                     ORDER BY p.id_Producto ASC";
@@ -105,7 +105,7 @@ switch ($modulo) {
         if ($accion === 'listar') {
             // AGREGAMOS folio_proveedor a la consulta
             $sql = "SELECT id_Proveedor, folio_proveedor, Nombre_proveedor, contacto_proveedor 
-                    FROM Proveedores 
+                    FROM proveedores 
                     WHERE id_empresa = ?
                     ORDER BY folio_proveedor ASC LIMIT " . MAX_PETICION; // Ordenamos por folio
             
@@ -127,7 +127,7 @@ switch ($modulo) {
         if ($accion === 'buscar') {
             // AGREGAMOS folio_proveedor a la consulta de búsqueda también
             $sql = "SELECT id_Proveedor, folio_proveedor, Nombre_proveedor, contacto_proveedor
-                    FROM Proveedores
+                    FROM proveedores
                     WHERE id_empresa = ? AND (Nombre_proveedor LIKE ? OR folio_proveedor LIKE ?)
                     ORDER BY folio_proveedor ASC";
 
@@ -153,7 +153,7 @@ switch ($modulo) {
             // Quitamos el "AND estado = 1" temporalmente para verificar si es eso, 
             // o asegúrate de que tus inserts siempre graben estado = 1
             $sql = "SELECT id_Categoria, folio_categoria, nombre_categorio 
-                    FROM CategoriaProducto 
+                    FROM categoriaproducto 
                     WHERE id_empresa = ? 
                     ORDER BY folio_categoria ASC";
             
@@ -174,7 +174,7 @@ switch ($modulo) {
         if ($accion === 'buscar') {
             // Incluimos folio_categoria también en la búsqueda para que no se rompa el renderizado
             $sql = "SELECT id_Categoria, folio_categoria, nombre_categorio
-                    FROM CategoriaProducto
+                    FROM categoriaproducto
                     WHERE id_empresa = ? AND (nombre_categorio LIKE ? OR id_Categoria LIKE ?)
                     ORDER BY folio_categoria ASC";
 

@@ -45,9 +45,9 @@ if (isset($_GET['export']) && $_GET['export'] === 'excel' && $fecha) {
             d.PrecioUnitario,
             d.subtotal,
             (d.subtotal - (d.cantidad * COALESCE(d.costo_unitario, p.precio_proveedor, 0))) AS ganancia
-        FROM Venta v
-        INNER JOIN DetalleVenta d ON v.id_Venta = d.id_venta
-        INNER JOIN Producto p ON d.id_Producto = p.id_Producto
+        FROM venta v
+        INNER JOIN detalleventa d ON v.id_Venta = d.id_venta
+        INNER JOIN producto p ON d.id_Producto = p.id_Producto
         WHERE v.Fecha = ? AND v.id_empresa = ?
         ORDER BY v.folio_venta ASC, v.horaVenta ASC
     ";
@@ -105,9 +105,9 @@ if ($fecha) {
                 COALESCE(SUM(CASE WHEN UPPER(p.unidad_medida) LIKE 'K%' THEN d.cantidad ELSE 0 END), 0) AS totalKilos,
                 COALESCE(SUM(d.subtotal), 0) AS totalGenerado,
                 COALESCE(SUM(d.subtotal - (d.cantidad * COALESCE(d.costo_unitario, p.precio_proveedor, 0))), 0) AS gananciaNeta
-               FROM Venta v
-               INNER JOIN DetalleVenta d ON v.id_Venta = d.id_venta
-               INNER JOIN Producto p ON d.id_Producto = p.id_Producto
+               FROM venta v
+               INNER JOIN detalleventa d ON v.id_Venta = d.id_venta
+               INNER JOIN producto p ON d.id_Producto = p.id_Producto
                WHERE v.Fecha = ? AND v.id_empresa = ?";
     
     $stR = $conn->prepare($sqlRes);
@@ -125,9 +125,9 @@ if ($fecha) {
                 SUM(CASE WHEN UPPER(p.unidad_medida) LIKE 'K%' THEN d.cantidad ELSE 0 END) AS kilos,
                 SUM(d.subtotal) AS total,
                 SUM(d.subtotal - (d.cantidad * COALESCE(d.costo_unitario, p.precio_proveedor, 0))) AS ganancia
-               FROM Venta v
-               INNER JOIN DetalleVenta d ON v.id_Venta = d.id_venta
-               INNER JOIN Producto p ON d.id_Producto = p.id_Producto
+               FROM venta v
+               INNER JOIN detalleventa d ON v.id_Venta = d.id_venta
+               INNER JOIN producto p ON d.id_Producto = p.id_Producto
                WHERE v.Fecha = ? AND v.id_empresa = ?
                GROUP BY v.id_Venta
                ORDER BY v.folio_venta ASC";

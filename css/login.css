@@ -244,9 +244,71 @@ body.dark-mode .login-form input { background: rgba(255,255,255,0.05); }
     color: #ff4757;
     padding: 12px;
     border-radius: 12px;
-    margin-bottom: 1.5rem;
+    margin-bottom: 5px;
     display: flex;
     align-items: center;
     gap: 10px;
     font-size: 0.9rem;
+}
+
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 12px;
+    padding: 12px 18px;
+
+    background: rgba(23, 195, 165, 0.08);
+    color: #17c3a5;
+
+    border: 1px solid rgba(23, 195, 165, 0.25);
+    border-radius: 14px;
+
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    transition: all 0.25s ease;
+
+    width: fit-content;
+    max-width: 100%;
+}
+
+.btn-whatsapp i {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.btn-whatsapp:hover {
+    background: rgba(23, 195, 165, 0.15);
+    border-color: rgba(23, 195, 165, 0.5);
+    color: #1ddbb8;
+
+    transform: translateY(-1px);
+}
+
+.whatsapp-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 3px;
+    margin-bottom: 18px; 
+}
+
+.alert-container.text-center {
+    text-align: center;
+    justify-content: center;
+}
+
+@media (max-width: 850px) {
+    .btn-whatsapp {
+        width: 100%;
+        padding: 14px;
+        font-size: 1rem;
+        border-radius: 16px;
+    }
 }

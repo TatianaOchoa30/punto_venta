@@ -25,7 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // VALIDACIÓN: Evitar nombres duplicados en la misma empresa
-    $check_sql = "SELECT id_Proveedor FROM Proveedores WHERE Nombre_proveedor = ? AND id_empresa = ?";
+    $check_sql = "SELECT id_Proveedor FROM proveedores WHERE Nombre_proveedor = ? AND id_empresa = ?";
     $check_stmt = $conn->prepare($check_sql);
     
     if ($check_stmt) {
@@ -42,7 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // --- LÓGICA DE FOLIO POR EMPRESA ---
-    $folio_sql = "SELECT COALESCE(MAX(folio_proveedor), 0) + 1 AS siguiente FROM Proveedores WHERE id_empresa = ?";
+    $folio_sql = "SELECT COALESCE(MAX(folio_proveedor), 0) + 1 AS siguiente FROM proveedores WHERE id_empresa = ?";
     $f_stmt = $conn->prepare($folio_sql);
     $f_stmt->bind_param("i", $id_empresa);
     $f_stmt->execute();
@@ -50,7 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $f_stmt->close();
 
     // INSERTAR
-    $sql = "INSERT INTO Proveedores (Nombre_proveedor, contacto_proveedor, id_empresa, folio_proveedor) VALUES (?, ?, ?, ?)";
+    $sql = "INSERT INTO proveedores (Nombre_proveedor, contacto_proveedor, id_empresa, folio_proveedor) VALUES (?, ?, ?, ?)";
     $stmt = $conn->prepare($sql);
 
     if ($stmt) {
